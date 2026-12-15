@@ -1,0 +1,4205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#234d2c">
+<title>Горный родник</title>
+<style>
+:root{
+  --forest:#234d2c;
+  --forest-dark:#17381f;
+  --forest-soft:#e6efe7;
+  --bg:#f6f2e9;
+  --bg-2:#ede6d8;
+  --line:#dfd6c5;
+  --muted:#675e52;
+  --green:#1e6b3b;
+  --red:#b42318;
+  --amber:#b45309;
+  --card:#fdfbf7;
+  --text:#1f2a21;
+  --accent:#c88a2b;
+  --prod-title-size:15px;
+  --prod-price-size:15px;
+  --prod-thumb-size:56px;
+}
+
+/* 5 популярных тем */
+body[data-theme="mountain"]{
+  --forest:#234d2c;
+  --forest-dark:#17381f;
+  --forest-soft:#e6efe7;
+  --bg:#f6f2e9;
+  --bg-2:#ede6d8;
+  --line:#dfd6c5;
+  --muted:#675e52;
+  --green:#1e6b3b;
+  --red:#b42318;
+  --amber:#b45309;
+  --card:#fdfbf7;
+  --text:#1f2a21;
+  --accent:#c88a2b;
+}
+body[data-theme="burgundy_glass"]{
+  --forest:#5c1628;
+  --forest-dark:#3a0b18;
+  --forest-soft:#f7e8ec;
+  --bg:#260c14;
+  --bg-2:#35121d;
+  --line:rgba(245,198,138,.22);
+  --muted:#d8b8be;
+  --green:#2ea063;
+  --red:#ef4444;
+  --amber:#f59e0b;
+  --card:rgba(58,18,31,.86);
+  --text:#fff7f5;
+  --accent:#e5b567;
+}
+body[data-theme="dark_graphite"]{
+  --forest:#1e293b;
+  --forest-dark:#0f172a;
+  --forest-soft:#1e293b;
+  --bg:#0b0f17;
+  --bg-2:#131a26;
+  --line:#243044;
+  --muted:#94a3b8;
+  --green:#22c55e;
+  --red:#f87171;
+  --amber:#fbbf24;
+  --card:#141c2b;
+  --text:#f1f5f9;
+  --accent:#38bdf8;
+}
+body[data-theme="royal_sapphire"]{
+  --forest:#1d3567;
+  --forest-dark:#102042;
+  --forest-soft:#e3ecfc;
+  --bg:#eef3fb;
+  --bg-2:#e2eaf7;
+  --line:#c7d5ec;
+  --muted:#52637a;
+  --green:#15803d;
+  --red:#b91c1c;
+  --amber:#b45309;
+  --card:#ffffff;
+  --text:#132038;
+  --accent:#2563eb;
+}
+body[data-theme="golden_sand"]{
+  --forest:#6b4423;
+  --forest-dark:#462b14;
+  --forest-soft:#f6ece0;
+  --bg:#faf5ec;
+  --bg-2:#f1e7d5;
+  --line:#e2d2b7;
+  --muted:#735c43;
+  --green:#2e6f40;
+  --red:#b91c1c;
+  --amber:#c26d1f;
+  --card:#fffdf9;
+  --text:#2b1d10;
+  --accent:#d4933a;
+}
+
+/* Размеры карточек и товаров для всех */
+body[data-prod-size="compact"]{
+  --prod-title-size:13.5px;
+  --prod-price-size:13.5px;
+  --prod-thumb-size:44px;
+}
+body[data-prod-size="medium"]{
+  --prod-title-size:15.5px;
+  --prod-price-size:15.5px;
+  --prod-thumb-size:58px;
+}
+body[data-prod-size="large"]{
+  --prod-title-size:18px;
+  --prod-price-size:18px;
+  --prod-thumb-size:78px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial;
+  transition:background .22s,color .22s;
+  min-height:100vh;
+}
+body[data-theme="burgundy_glass"] .card,
+body[data-theme="burgundy_glass"] dialog,
+body[data-theme="burgundy_glass"] .order-card-btn{
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+header{
+  background:linear-gradient(135deg,var(--forest-dark),var(--forest));
+  color:#fff;
+  padding:15px max(16px,calc((100% - 1140px)/2));
+  box-shadow:0 4px 18px rgba(15,23,42,.22);
+  border-bottom:2px solid rgba(255,255,255,.12);
+}
+header .head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;letter-spacing:-.01em;cursor:pointer;user-select:none;-webkit-user-select:none}
+header p{margin:2px 0 0;color:rgba(255,255,255,.84);font-size:12.5px}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.glass-top-btn{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.26);
+  color:#fff;
+  padding:7px 12px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.glass-top-btn:hover{background:rgba(255,255,255,.25)}
+
+/* Реклама / объявление в самом верху */
+.promo-wrap{max-width:1140px;margin:12px auto 0;padding:0 14px}
+.ticker-bar{
+  background:linear-gradient(90deg,var(--forest-dark),var(--forest),var(--forest-dark));
+  color:#fff;border-radius:12px;padding:9px 14px;overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;gap:10px;
+}
+.ticker-tag{background:#facc15;color:#1e293b;font-size:11px;font-weight:900;padding:3px 8px;border-radius:6px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.ticker-track{flex:1;overflow:hidden;white-space:nowrap;position:relative}
+.ticker-text{display:inline-block;padding-left:100%;font-weight:700;font-size:14px;animation:marqueeScroll 18s linear infinite}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+.banner-board{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:1.5px solid #f59e0b;color:#78350f;border-radius:14px;
+  padding:13px 16px;box-shadow:0 4px 14px rgba(245,158,11,.12);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+body[data-theme="burgundy_glass"] .banner-board,
+body[data-theme="dark_graphite"] .banner-board{
+  background:linear-gradient(135deg,#2a2109,#3b2d0c);color:#fde68a;border-color:#d97706
+}
+.banner-board b{font-size:15px;display:block;margin-bottom:2px}
+
+main{max-width:1140px;margin:14px auto;padding:0 14px 36px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.btn{
+  border:0;border-radius:10px;padding:10px 13px;
+  background:var(--forest);color:#ffffff;font:inherit;font-weight:650;
+  cursor:pointer;transition:transform .09s,opacity .15s,box-shadow .15s,background-color .15s;
+  touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+button:active,.btn:active{transform:scale(.93);box-shadow:inset 0 2px 8px rgba(0,0,0,.28)}
+button.alt{background:var(--forest-soft);color:var(--forest-dark);border:1px solid rgba(35,77,44,.18)}
+button.gray{background:var(--bg-2);color:var(--text);border:1px solid var(--line)}
+button.red{background:#fee2e2;color:#b42318;border:1px solid #fecaca}
+button.green{background:#dcfce7;color:#14532d;border:1px solid #bbf7d0}
+button.amber{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+body[data-theme="burgundy_glass"] button.alt,
+body[data-theme="dark_graphite"] button.alt{background:rgba(255,255,255,.12);color:#f8fafc;border-color:rgba(255,255,255,.18)}
+body[data-theme="burgundy_glass"] button.gray,
+body[data-theme="dark_graphite"] button.gray{background:rgba(255,255,255,.08);color:#e2e8f0;border-color:rgba(255,255,255,.14)}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Тактильный отклик и управление +/- на кнопке корзины товара */
+.tactile-pop{animation:tactileBounce .24s cubic-bezier(.22,1,.36,1)}
+@keyframes tactileBounce{
+  0%{transform:scale(.9)}
+  55%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+.cart-step-group{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--bg-2);border:1.5px solid var(--forest);
+  border-radius:10px;padding:3px 5px;
+}
+.cart-step-btn{
+  padding:6px 10px!important;border-radius:8px!important;font-size:14px!important;
+  font-weight:800!important;line-height:1!important;
+}
+.cart-step-num{
+  min-width:22px;text-align:center;font-weight:800;font-size:13.5px;color:var(--text);
+}
+
+/* Моргание красным цветом любой выбранной кнопки у клиентов */
+@keyframes redBlinkAlert{
+  0%,100%{background-color:#dc2626!important;color:#ffffff!important;box-shadow:0 0 0 0 rgba(220,38,38,.85)!important;transform:scale(1)}
+  50%{background-color:#7f1d1d!important;color:#fecaca!important;box-shadow:0 0 16px 4px rgba(239,68,68,.95)!important;transform:scale(1.03)}
+}
+.client-blink-red{
+  animation:redBlinkAlert .75s ease-in-out infinite!important;
+  border:2px solid #fca5a5!important;
+}
+
+.tab{background:var(--bg-2);color:var(--text);border:1px solid var(--line);position:relative}
+.tab.active{background:var(--forest);color:#ffffff;border-color:var(--forest-dark)}
+.badge-dot{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;margin-left:5px}
+
+.panel{display:none}
+.panel.active{display:block}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:15px;margin-bottom:13px;box-shadow:0 3px 12px rgba(16,24,40,.06);
+}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.field{flex:1;min-width:160px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px}
+input,select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;background:var(--card);color:var(--text);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(35,77,44,.16)}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+
+/* Разделы / категории товаров */
+.cat-pills{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;margin-top:10px;scrollbar-width:thin}
+.cat-pill{
+  white-space:nowrap;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;
+  background:var(--bg-2);color:var(--text);border:1px solid var(--line);cursor:pointer;
+}
+.cat-pill.active{background:var(--forest);color:#fff;border-color:var(--forest-dark)}
+.cat-section-head{
+  background:var(--bg-2);border-left:4px solid var(--forest);
+  padding:8px 12px;border-radius:8px;font-weight:800;font-size:14px;color:var(--text);
+  margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;
+}
+.cat-section-head:first-child{margin-top:0}
+
+/* Ряды / колонки каталога: 1, 2 или 3 ряда вниз */
+.catalog-grid{display:flex;flex-direction:column}
+.catalog-grid.cols-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.catalog-grid.cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.catalog-grid.cols-2 .cat-section-head,
+.catalog-grid.cols-3 .cat-section-head{grid-column:1 / -1}
+
+.product,.order,.client{
+  padding:12px 0;border-bottom:1px solid var(--line);
+  display:flex;gap:12px;justify-content:space-between;align-items:center;
+}
+.product:last-child,.order:last-child,.client:last-child{border-bottom:0}
+
+.catalog-grid.cols-2 .product,
+.catalog-grid.cols-3 .product{
+  border:1px solid var(--line);border-radius:14px;padding:11px;
+  background:var(--card);flex-direction:column;align-items:stretch;justify-content:space-between;
+}
+.catalog-grid.cols-2 .product .actions,
+.catalog-grid.cols-3 .product .actions{justify-content:flex-start;margin-top:6px}
+
+.prod-thumb{
+  width:var(--prod-thumb-size);height:var(--prod-thumb-size);
+  border-radius:12px;background:var(--bg-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:calc(var(--prod-thumb-size) * 0.42);flex-shrink:0;overflow:hidden;
+}
+.prod-thumb img{width:100%;height:100%;object-fit:cover}
+.pname{font-weight:700;font-size:var(--prod-title-size)}
+.meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.price{font-weight:800;white-space:nowrap;font-size:var(--prod-price-size)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.actions button{font-size:13px;padding:8px 10px}
+.total{font-size:24px;font-weight:850}
+.notice{background:#fff7dd;color:#725400;border-radius:11px;padding:11px;font-size:13px;border:1px solid rgba(217,119,6,.25)}
+.ok{background:#e9f8ef;color:#116b42;border-color:rgba(22,163,74,.25)}
+.bad{background:#fff0ee;color:#a52a21;border-color:rgba(220,38,38,.25)}
+body[data-theme="burgundy_glass"] .notice,
+body[data-theme="dark_graphite"] .notice{background:#332607;color:#fde68a}
+body[data-theme="burgundy_glass"] .ok,
+body[data-theme="dark_graphite"] .ok{background:#0f2e20;color:#6ee7b7}
+body[data-theme="burgundy_glass"] .bad,
+body[data-theme="dark_graphite"] .bad{background:#381414;color:#fca5a5}
+
+.empty{text-align:center;color:var(--muted);padding:24px}
+.hide{display:none!important}
+video{display:none;width:100%;max-height:340px;object-fit:cover;background:#111;border-radius:12px;margin-top:12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stat{background:var(--bg-2);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.stat b{display:block;font-size:20px;margin-top:2px}
+.stat.clickable-stat{cursor:pointer;border:1.5px solid transparent;transition:border-color .15s,transform .12s}
+.stat.clickable-stat:hover{border-color:var(--forest)}
+.stat.clickable-stat:active{transform:scale(.97)}
+.status{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--bg-2);color:var(--text);display:inline-flex;align-items:center;gap:4px}
+.status.new{background:#fff2cf;color:#805600}
+.status.accept{background:#e0f2fe;color:#0369a1}
+.status.ready{background:#dcfce7;color:#15803d}
+.status.reject{background:#fff0ee;color:#a52a21}
+.pill-out{background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;display:inline-block}
+.pill-in{background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;display:inline-block}
+.pill-cat{background:var(--forest-soft);color:var(--forest-dark);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;display:inline-block}
+body[data-theme="burgundy_glass"] .pill-cat,
+body[data-theme="dark_graphite"] .pill-cat{background:rgba(255,255,255,.14);color:#f8fafc}
+.pill-debt{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;display:inline-block}
+
+/* Кнопки связи с клиентом */
+.contact-links{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.c-link{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;
+  font-size:12px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;
+}
+.c-link.phone{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.c-link.wa{background:#dcfce7;color:#15803d;border-color:#86efac}
+.c-link.msg{background:#fef3c7;color:#92400e;border-color:#fde68a}
+
+/* Чат общения клиентов + особый стиль имени администратора */
+.chat-box{
+  max-height:390px;overflow-y:auto;padding:12px;border-radius:14px;
+  background:var(--bg-2);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:9px;
+}
+.chat-msg{
+  padding:10px 13px;border-radius:13px;background:var(--card);
+  border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.chat-msg.admin-msg{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:2px solid #d97706;
+  box-shadow:0 4px 14px rgba(217,119,6,.22);
+}
+body[data-theme="burgundy_glass"] .chat-msg.admin-msg,
+body[data-theme="dark_graphite"] .chat-msg.admin-msg{
+  background:linear-gradient(135deg,#451a03,#78350f);
+  border-color:#fbbf24;
+}
+.admin-author-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,#b45309,#f59e0b);
+  color:#ffffff;font-weight:900;font-size:12.5px;
+  padding:3px 10px;border-radius:999px;
+  letter-spacing:.03em;box-shadow:0 2px 8px rgba(217,119,6,.35);
+}
+.client-author-name{font-weight:800;font-size:13.5px;color:var(--text)}
+
+/* Входящие заказы по районам и именам */
+.district-group{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--bg-2)}
+.district-title{font-weight:800;font-size:14px;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.order-card-btn{
+  width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+  border-radius:12px;padding:12px;margin-bottom:8px;color:var(--text);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.order-card-btn:last-child{margin-bottom:0}
+.order-card-btn:hover{border-color:var(--forest)}
+
+/* Накладная (модальное окно заказа) */
+dialog{
+  border:0;border-radius:18px;padding:0;
+  width:min(740px,calc(100% - 18px));max-height:92vh;
+  box-shadow:0 24px 80px rgba(0,0,0,.45);background:var(--card);color:var(--text);
+}
+dialog::backdrop{background:rgba(16,24,40,.65);backdrop-filter:blur(4px)}
+.formcard{padding:16px;margin:0;overflow-y:auto;max-height:92vh}
+.invoice-box{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--bg-2)}
+.invoice-head{border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:10px}
+.inv-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 8px;border-bottom:1px solid var(--line);border-radius:8px;
+  margin-bottom:4px;flex-wrap:wrap;background:var(--card);
+}
+.inv-item.missing{background:rgba(239,68,68,.12);opacity:.88}
+.inv-item.missing .inv-name{text-decoration:line-through;color:#ef4444}
+.inv-check{width:22px;height:22px;accent-color:#16a34a;cursor:pointer;flex-shrink:0}
+.inv-price-input{width:88px;padding:5px 7px;border:1px solid #94a3b8;border-radius:7px;font-weight:700;font-size:13px;text-align:right}
+.note-line{border:0;border-bottom:1.5px solid #94a3b8;border-radius:0;padding:6px 4px;background:transparent;margin-top:4px;font-size:14px}
+.note-line:focus{box-shadow:none;border-bottom-color:var(--forest)}
+
+/* Личные сообщения от админа в профиле клиента */
+.pm-card{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #60a5fa;border-radius:12px;padding:11px 13px;margin-bottom:9px;color:#1e3a8a}
+body[data-theme="burgundy_glass"] .pm-card,
+body[data-theme="dark_graphite"] .pm-card{background:linear-gradient(135deg,#172554,#1e3a8a);color:#e0f2fe;border-color:#3b82f6}
+
+/* Отчёты */
+.report-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.report-tabs button{padding:7px 12px;font-size:13px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--bg-2);color:var(--muted);font-weight:700}
+
+/* Нижний блок: пароль над кнопкой HTML, кнопка HTML и подпись ANII329126 */
+.bottom-bar{max-width:1140px;margin:10px auto 34px;padding:0 14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.html-gate-box{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;
+  background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:14px;
+  box-shadow:0 4px 14px rgba(15,23,42,.08);
+}
+.html-gate-box input{width:165px;padding:7px 10px;font-size:13px;border-radius:9px}
+.glass-html-btn{
+  background:rgba(35,77,44,.14);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(35,77,44,.3);
+  color:var(--text);
+  opacity:.92;
+  padding:9px 22px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.06em;
+  box-shadow:0 4px 14px rgba(23,37,84,.08);
+  transition:all .2s ease;
+}
+.glass-html-btn:hover,.glass-html-btn:active{opacity:1;background:rgba(35,77,44,.24)}
+.anii-sig{
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.22em;
+  color:var(--text);
+  opacity:.52;
+  background:var(--card);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  padding:6px 16px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  transition:transform .12s,opacity .2s;
+}
+.anii-sig:active{transform:scale(.95);opacity:.95}
+
+/* Полноэкранная доска для рисования (ANII329126 × 5) */
+#drawOverlay{
+  position:fixed;inset:0;z-index:9999;background:#0f172a;display:none;flex-direction:column;
+}
+#drawOverlay.open{display:flex}
+.draw-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;background:rgba(15,23,42,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.12);color:#fff;
+}
+.draw-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.d-btn{
+  background:rgba(255,255,255,.1);color:#f8fafc;border:1px solid rgba(255,255,255,.16);
+  padding:7px 10px;border-radius:9px;font-size:12px;font-weight:650;cursor:pointer;
+}
+.d-btn.active{background:#2563eb;border-color:#60a5fa;color:#fff}
+.d-btn.danger{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.4);color:#fecaca}
+.draw-subbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 12px;background:#1e293b;color:#e2e8f0;font-size:12px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.4);cursor:pointer;padding:0}
+.swatch.active{transform:scale(1.18);border-color:#fff;box-shadow:0 0 0 2px #3b82f6}
+#drawCanvasWrap{flex:1;position:relative;overflow:hidden;touch-action:none;background:#ffffff}
+#drawCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+@media print{
+  header,.tabs,.bottom-bar,.promo-wrap,#shop,#cart,#account,#chatPanel,.head-actions,.report-tabs,#allOrders,#allClients,#adminProducts,.card:first-child,.card:last-child{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  #admin,#adminArea{display:block!important}
+}
+@media(max-width:600px){
+  .product,.order,.client{align-items:flex-start}
+  .product{flex-direction:column}
+  .catalog-grid.cols-2,
+  .catalog-grid.cols-3{grid-template-columns:1fr}
+  .actions{justify-content:flex-start}
+  .statgrid{grid-template-columns:1fr 1fr}
+}
+
+.sync-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(34,197,94,.22);color:#bbf7d0;border:1px solid rgba(34,197,94,.4)}
+.sync-pill.offline{background:rgba(245,158,11,.22);color:#fde68a;border-color:rgba(245,158,11,.4)}
+.new-orders-banner{display:inline-flex;align-items:center;gap:6px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;padding:4px 11px;border-radius:10px 10px 0 0;margin-left:10px;box-shadow:0 2px 6px rgba(220,38,38,.28)}
+.all-orders-tag{display:inline-flex;align-items:center;gap:5px;background:var(--forest);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:10px 10px 0 0;margin-left:6px}
+.inv-switcher{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.inv-tab-btn{white-space:nowrap;padding:7px 11px;border-radius:9px;font-size:12.5px;font-weight:700;background:var(--bg-2);color:var(--text);border:1.5px solid var(--line);cursor:pointer}
+.inv-tab-btn.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+</style>
+</head>
+<body data-theme="mountain" data-prod-size="medium">
+
+<header>
+  <div class="head-row">
+    <div>
+      <div class="row" style="gap:8px">
+        <h1 id="appTitleDisplay" title="Нажмите 10 раз для входа администратора">Горный родник</h1>
+        <span id="cloudStatusBadge" class="sync-pill">☁ Телефон и облако</span>
+      </div>
+      <p id="appSubtitleDisplay">Натуральные напитки · каталог · заказы клиентов</p>
+    </div>
+    <div class="head-actions">
+      <button id="topClientsDebtBtn" class="glass-top-btn hide" onclick="openTopSectionModal('clients')">💳 Клиенты и контроль долгов</button>
+      <button id="topReportsBtn" class="glass-top-btn hide" onclick="openTopSectionModal('reports')">📊 Отчёт по продажам, долгам и выручке</button>
+      <button id="themeToggleBtn" class="glass-top-btn hide" onclick="openAppSettings()" title="Темы и оформление (только админ)">🎨 Тема</button>
+      <button id="complaintOpenBtn" class="glass-top-btn" onclick="openComplaintDialog()">🚨 Жалоба</button>
+      <button id="guestTopSettingsBtn" class="glass-top-btn hide" onclick="openGuestSettings()">⚙ Настройки профиля</button>
+      <button id="adminTopSettingsBtn" class="glass-top-btn hide" onclick="openAppSettings()">⚙ Настройки</button>
+    </div>
+  </div>
+</header>
+
+<!-- РЕКЛАМА / ОБЪЯВЛЕНИЕ / БЕГУЩАЯ СТРОКА В САМОМ ВЕРХУ -->
+<div id="promoContainer" class="promo-wrap"></div>
+
+<main>
+  <div class="tabs">
+    <button class="tab" data-tab="shop">Магазин</button>
+    <button class="tab" data-tab="cart">Корзина <span id="cartN">0</span></button>
+    <button class="tab active" data-tab="account">Мой профиль <span id="myNotifBadge" class="badge-dot hide">!</span></button>
+    <button class="tab" data-tab="chatPanel">💬 Общение <span id="chatUnreadBadge" class="badge-dot hide">0</span></button>
+    <button class="tab hide" data-tab="admin" id="adminTabBtn">Администратор <span id="adminNewBadge" class="badge-dot hide">0</span></button>
+  </div>
+
+  <!-- МАГАЗИН -->
+  <section id="shop" class="panel">
+    <div class="card">
+      <div class="row between">
+        <div>
+          <h2 style="margin:0">Список товаров</h2>
+          <span class="muted tiny" id="count">Загрузка...</span>
+        </div>
+        <div class="row">
+          <button type="button" class="gray" style="padding:7px 10px;font-size:12px" onclick="openComplaintDialog()">🚨 Жалоба</button>
+          <button id="newProduct" class="hide">＋ Новый товар</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><input id="search" placeholder="Поиск по названию, коду или разделу..."></div>
+        <select id="sortProducts" style="width:auto;min-width:170px" onchange="paint()">
+          <option value="default">Сортировка: по разделам</option>
+          <option value="price_asc">Цена: по возрастанию</option>
+          <option value="price_desc">Цена: по убыванию</option>
+          <option value="name_asc">Название: А → Я</option>
+        </select>
+        <select id="rowsPerView" style="width:auto;min-width:150px" onchange="setCatalogColumns(this.value)" title="Количество рядов / колонок вниз">
+          <option value="1">1 ряд вниз</option>
+          <option value="2">2 ряда вниз</option>
+          <option value="3">3 ряда вниз</option>
+        </select>
+        <button class="alt" id="openScanner">▦ Сканировать</button>
+      </div>
+      <!-- Кнопки разделов товаров -->
+      <div id="categoryTabs" class="cat-pills"></div>
+    </div>
+    <div class="card" id="catalog"></div>
+  </section>
+
+  <!-- КОРЗИНА -->
+  <section id="cart" class="panel">
+    <div class="card">
+      <div class="row between">
+        <h2 style="margin:0">Корзина</h2>
+        <button class="red" id="emptyCart">Очистить</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="row between" style="border-top:1px solid var(--line);padding-top:14px;margin-top:12px">
+        <b>Итого</b>
+        <span class="total" id="sum">0,00 ₽</span>
+      </div>
+      <button id="checkout" style="width:100%;margin-top:13px">Оформить заказ</button>
+    </div>
+  </section>
+
+  <!-- ПРОФИЛЬ ГОСТЯ / КЛИЕНТА -->
+  <section id="account" class="panel active">
+    <div id="guestAuthCard" class="card">
+      <h2 style="margin:0">Регистрация и вход клиента</h2>
+      <p class="muted tiny" style="margin-top:6px">Зарегистрируйтесь один раз под своим именем и паролем. Ваши заказы и уведомления о готовности видны только вам.</p>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label>Имя клиента</label><input id="clientName" placeholder="Ваше имя"></div>
+        <div class="field"><label>Район</label><input id="clientArea" placeholder="Ваш район"></div>
+      </div>
+      <div class="row" style="margin-top:9px">
+        <div class="field"><label>Номер телефона</label><input id="clientPhone" type="tel" placeholder="+7 ..."></div>
+        <div class="field"><label>Пароль входа в профиль</label><input id="clientPass" type="password" placeholder="Придумайте или введите пароль"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="saveProfile">Сохранить / Войти в профиль</button>
+        <button type="button" class="red" onclick="openComplaintDialog()">🚨 Подать жалобу</button>
+      </div>
+      <p id="profileMsg" class="tiny" style="margin-top:8px"></p>
+    </div>
+
+    <div id="guestLoggedCard" class="card hide">
+      <div class="row between">
+        <div>
+          <span class="tiny muted">Личный кабинет клиента</span>
+          <h2 id="loggedClientTitle" style="margin:2px 0">Клиент</h2>
+          <div id="loggedClientMeta" class="meta"></div>
+        </div>
+        <div class="row">
+          <button class="red" onclick="openComplaintDialog()">🚨 Жалоба</button>
+          <button class="alt" onclick="openGuestSettings()">⚙ Настройки</button>
+          <button class="red" onclick="logoutGuest()">Выйти из профиля</button>
+        </div>
+      </div>
+      <div id="guestStatusBanner" class="hide" style="margin-top:10px"></div>
+    </div>
+
+    <div id="guestMessagesCard" class="card hide">
+      <div class="row between" style="margin-bottom:8px">
+        <h3 style="margin:0">📩 Сообщения от администратора</h3>
+        <button class="gray" style="padding:5px 9px;font-size:12px" onclick="clearMyMessages()">Очистить прочитанные</button>
+      </div>
+      <div id="guestMessagesList"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Мои заказы (личные)</h3>
+      <div id="myOrders" class="muted"></div>
+    </div>
+  </section>
+
+  <!-- ОБЩЕНИЕ КЛИЕНТОВ МЕЖДУ СОБОЙ И АДМИНИСТРАТОР -->
+  <section id="chatPanel" class="panel">
+    <div class="card">
+      <div class="row between" style="margin-bottom:10px">
+        <div>
+          <h2 style="margin:0">💬 Общение клиентов</h2>
+          <span class="tiny muted" id="chatRulesSummary">Общий чат клиентов и администратора</span>
+        </div>
+        <button type="button" class="red" style="padding:7px 11px;font-size:12px" onclick="openComplaintDialog()">🚨 Жалоба</button>
+      </div>
+
+      <div id="chatAccessNotice" class="hide" style="margin-bottom:10px"></div>
+
+      <div id="chatUnlockBox" class="card hide" style="background:var(--bg-2);margin-bottom:10px">
+        <b style="font-size:14px">🔐 Для доступа к чату требуется личный пароль</b>
+        <div class="row" style="margin-top:8px">
+          <input id="chatPersonalPassInput" type="password" placeholder="Введите пароль доступа к чату" style="max-width:260px">
+          <button type="button" onclick="unlockPersonalChat()">Открыть чат</button>
+        </div>
+        <div id="chatUnlockErr" class="tiny bad hide" style="margin-top:6px;padding:6px;border-radius:8px"></div>
+      </div>
+
+      <div id="chatMessagesBox" class="chat-box"></div>
+
+      <div id="chatComposerWrap" class="row" style="margin-top:10px">
+        <div class="field">
+          <input id="chatInput" placeholder="Напишите сообщение в чат..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+        </div>
+        <button type="button" onclick="sendChatMessage()">Отправить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- АДМИНИСТРАТОР -->
+  <section id="admin" class="panel">
+    <div class="card" id="adminLogin">
+      <h2 style="margin-top:0">Вход администратора</h2>
+      <p class="muted tiny">Введите пароль администратора для управления товарами, клиентами, долгами, чатом, жалобами, рекламой и отчётами.</p>
+      <div class="row">
+        <div class="field"><input id="adminPass" type="password" placeholder="Пароль администратора"></div>
+        <button id="adminEnter">Войти</button>
+      </div>
+      <p id="adminMsg" class="tiny bad hide" style="padding:8px;border-radius:8px;margin-top:8px"></p>
+    </div>
+
+    <div id="adminArea" class="hide">
+      <div class="card">
+        <div class="row between">
+          <h2 style="margin:0">Панель администратора</h2>
+          <div class="row">
+            <button class="green" onclick="triggerClientsMusicPing()">🎵 Музыка у клиентов (3 сек)</button>
+            <button class="alt" onclick="openAppSettings()">⚙ Темы и настройки</button>
+            <button class="gray" id="adminExit">Выйти</button>
+          </div>
+        </div>
+        <div class="statgrid" style="margin-top:14px">
+          <div class="stat"><span class="tiny muted">Товаров</span><b id="statProducts">0</b></div>
+          <div class="stat clickable-stat" onclick="openClientsRegistryModal()" title="Нажмите, чтобы посмотреть всех клиентов и дату регистрации">
+            <span class="tiny muted">Клиентов (нажмите)</span><b id="statClients">0</b>
+          </div>
+          <div class="stat"><span class="tiny muted">Общий долг</span><b id="statDebt" style="color:var(--red)">0,00 ₽</b></div>
+        </div>
+      </div>
+
+      <!-- ПРАВИЛА ОБЩЕНИЯ, ФИЛЬТР МАТА, РАЗРЕШЕНИЯ / ЗАПРЕТЫ И ПАРОЛИ КЛИЕНТАМ -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0">💬 Управление общением клиентов и антимат</h3>
+            <span class="tiny muted">Разрешайте/запрещайте функции чата, настройте слова мата, выдавайте доступ или пароль конкретному клиенту.</span>
+          </div>
+        </div>
+        <div class="row" style="gap:12px;margin-bottom:10px">
+          <label class="row" style="gap:6px;cursor:pointer;font-weight:700;font-size:13px">
+            <input type="checkbox" id="ruleChatEnabled" style="width:17px;height:17px"> Чат разрешён всем
+          </label>
+          <label class="row" style="gap:6px;cursor:pointer;font-weight:700;font-size:13px">
+            <input type="checkbox" id="ruleAllowLinks" style="width:17px;height:17px"> Разрешить ссылки
+          </label>
+          <label class="row" style="gap:6px;cursor:pointer;font-weight:700;font-size:13px">
+            <input type="checkbox" id="ruleAllowCaps" style="width:17px;height:17px"> Разрешить КАПС
+          </label>
+          <label class="row" style="gap:6px;cursor:pointer;font-weight:700;font-size:13px">
+            <input type="checkbox" id="ruleAllowEmoji" style="width:17px;height:17px"> Разрешить эмодзи
+          </label>
+          <label class="row" style="gap:6px;cursor:pointer;font-weight:700;font-size:13px">
+            <input type="checkbox" id="ruleBlockSwear" style="width:17px;height:17px"> Блокировать мат целиком (иначе *** звёздочки)
+          </label>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>Запрещённые слова / мат (через запятую)</label>
+          <input id="ruleSwearWords" placeholder="мат1, мат2, грубость...">
+        </div>
+        <div class="row" style="margin-bottom:12px">
+          <button type="button" class="green" onclick="saveChatRulesFromAdmin()">💾 Сохранить правила чата</button>
+          <button type="button" class="red" onclick="clearAllChatMessages()">🗑 Очистить историю чата</button>
+        </div>
+
+        <div style="border-top:1px solid var(--line);padding-top:10px">
+          <b style="font-size:13.5px">Индивидуальные права и пароль на общение для клиентов:</b>
+          <div id="adminChatClientsControl" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- ЖАЛОБЫ КЛИЕНТОВ -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px">
+          <h3 style="margin:0">🚨 Жалобы от клиентов (<span id="complaintsCountBadge">0</span>)</h3>
+          <button type="button" class="gray" style="padding:6px 10px;font-size:12px" onclick="clearResolvedComplaints()">Очистить прочитанные</button>
+        </div>
+        <div id="adminComplaintsList"></div>
+      </div>
+
+      <!-- УПРАВЛЕНИЕ КНОПКАМИ КЛИЕНТОВ (МОРГАНИЕ КРАСНЫМ) И МУЗЫКОЙ -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0">🔴 Моргание кнопок у клиентов и 🎵 звук 3 сек</h3>
+            <span class="tiny muted">Выберите любую кнопку у клиентов, чтобы она моргала красным цветом на их экранах, или включите музыку на 3 секунды.</span>
+          </div>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <select id="blinkButtonSelect" style="max-width:260px">
+            <option value="shop_tab">Вкладка: Магазин</option>
+            <option value="cart_tab">Вкладка: Корзина</option>
+            <option value="account_tab">Вкладка: Мой профиль</option>
+            <option value="chat_tab">Вкладка: Общение</option>
+            <option value="checkout_btn">Кнопка: Оформить заказ</option>
+            <option value="empty_cart_btn">Кнопка: Очистить корзину</option>
+            <option value="scanner_btn">Кнопка: Сканировать</option>
+            <option value="save_profile_btn">Кнопка: Сохранить / Войти</option>
+            <option value="complaint_btn">Кнопка: Жалоба</option>
+            <option value="all_add_cart">Кнопки: В корзину (все товары)</option>
+          </select>
+          <button type="button" class="red" onclick="setClientBlinkTarget($('blinkButtonSelect').value)">🔴 Моргать красным</button>
+          <button type="button" class="gray" onclick="setClientBlinkTarget('')">⏹ Выключить моргание</button>
+          <button type="button" class="green" onclick="triggerClientsMusicPing()">🎵 Музыка у клиентов (3 сек)</button>
+        </div>
+        <div id="blinkActiveInfo" class="tiny muted" style="margin-top:8px"></div>
+      </div>
+
+      <!-- ВХОДЯЩИЕ ЗАКАЗЫ ПО ИМЕНАМ И РАЙОНАМ -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px">
+          <div>
+            <h3 style="margin:0">Входящие заказы (по долгу, районам и именам)</h3>
+            <span class="tiny muted">Сверху отображаются клиенты с наибольшим долгом. Нажмите на заказ, чтобы открыть накладную.</span>
+          </div>
+          <button class="alt" id="shareAll">Поделиться списком</button>
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <div class="field"><input id="orderFilter" placeholder="Фильтр по имени или району..." oninput="paintAdmin()"></div>
+          <select id="orderGroupMode" style="width:auto;min-width:170px" onchange="paintAdmin()">
+            <option value="debt">Сначала с большим долгом</option>
+            <option value="district">Группировать по районам</option>
+            <option value="name">Группировать по именам</option>
+          </select>
+        </div>
+        <div id="allOrders"></div>
+      </div>
+
+      <!-- КЛИЕНТЫ И ДОЛГИ -->
+      <div class="card" id="adminClientsCard">
+        <div class="row between" style="margin-bottom:8px">
+          <div>
+            <h3 style="margin:0">Клиенты и контроль долгов</h3>
+            <span class="tiny muted">Голубой — без долга · Жёлтый → Оранжевый → Красный — по размеру долга</span>
+          </div>
+          <button type="button" class="alt" onclick="openClientsRegistryModal()">👥 Список и даты регистрации</button>
+        </div>
+        <div id="allClients"></div>
+      </div>
+
+      <!-- ОТЧЁТЫ ПРОДАЖ: ДЕНЬ / МЕСЯЦ / ГОД -->
+      <div class="card" id="adminReportsCard">
+        <div class="row between" style="margin-bottom:10px">
+          <h3 style="margin:0">Отчёт по продажам, долгам и выручке</h3>
+          <div class="report-tabs">
+            <button id="repDayBtn" class="active" onclick="setReportPeriod('day')">За день</button>
+            <button id="repMonthBtn" class="alt" onclick="setReportPeriod('month')">За месяц</button>
+            <button id="repYearBtn" class="alt" onclick="setReportPeriod('year')">За год</button>
+            <button class="gray" onclick="window.print()">🖨 Печать</button>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <input type="date" id="repDate" style="max-width:180px" onchange="paintReports()">
+          <input type="month" id="repMonth" class="hide" style="max-width:180px" onchange="paintReports()">
+          <select id="repYear" class="hide" style="max-width:140px" onchange="paintReports()"></select>
+        </div>
+        <div class="statgrid" style="margin-bottom:12px">
+          <div class="stat"><span class="tiny muted">Продано единиц</span><b id="repQty">0 шт.</b></div>
+          <div class="stat"><span class="tiny muted">Заказов</span><b id="repOrdersCount">0</b></div>
+          <div class="stat"><span class="tiny muted">Сумма продаж</span><b id="repMoney" style="color:var(--green)">0,00 ₽</b></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Товар</th><th>Раздел</th><th>Продано шт.</th><th>Выручка</th></tr></thead>
+            <tbody id="repTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- УПРАВЛЕНИЕ ТОВАРАМИ И РАЗДЕЛАМИ (ТОЛЬКО АДМИН) -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px">
+          <h3 style="margin:0">Управление товарами и разделами (только админ)</h3>
+          <div class="row">
+            <button class="alt" onclick="startScan('attach')">▦ Код товару</button>
+            <button class="green" onclick="startScan('web')">🌐 Сканер по интернету</button>
+            <button id="adminAdd">＋ Добавить товар</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px"><input id="adminProdSearch" placeholder="Быстрый поиск товара или раздела..." oninput="paintAdmin()"></div>
+        <div id="adminProducts"></div>
+      </div>
+
+      <!-- РЕЗЕРВНАЯ КОПИЯ -->
+      <div class="card">
+        <div class="row between">
+          <b>Резервная копия базы данных</b>
+          <div class="row">
+            <button class="alt" id="backup">Скачать JSON</button>
+            <label class="btn" style="background:var(--bg-2);color:var(--text);border:1px solid var(--line)">Загрузить JSON<input id="restore" type="file" accept="application/json" hidden></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СКАНЕР -->
+  <section id="scanner" class="panel">
+    <div class="card">
+      <h2 style="margin-top:0">Сканер штрихкодов и QR</h2>
+      <div class="row">
+        <button id="scanLookup">Найти товар</button>
+        <button class="alt hide" id="scanAttach">Добавить код товару</button>
+        <button class="green hide" id="scanWeb">🌐 Сканер по интернету (название)</button>
+        <button class="gray" id="scanStop" disabled>Стоп</button>
+      </div>
+      <video id="video" playsinline muted></video>
+      <p class="notice" id="scanMsg" style="margin-top:12px">Нажмите «Найти товар» для сканирования или введите код вручную.</p>
+      <div id="attachBox" class="hide" style="margin-top:10px">
+        <label class="tiny muted">Выберите товар, которому назначить код</label>
+        <select id="attachSelect"></select>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><input id="manual" placeholder="Или введите код вручную"></div>
+        <button class="alt" id="manualGo">Найти код</button>
+      </div>
+      <div id="scanResult" style="margin-top:10px"></div>
+    </div>
+  </section>
+</main>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ: СКРЫТА ОТ КЛИЕНТОВ, ВИДНА ТОЛЬКО АДМИНУ -->
+<div class="bottom-bar hide" id="adminBottomBar">
+  <div class="html-gate-box">
+    <input id="htmlGatePass" type="password" placeholder="Пароль (555)">
+    <button id="copyHtmlBtn" class="glass-html-btn" title="Скопировать полный HTML-код после ввода пароля 555">HTML</button>
+  </div>
+  <div id="aniiSignature" class="anii-sig" title="ANII329126">ANII329126</div>
+</div>
+
+<!-- ДИАЛОГ ЖАЛОБЫ ДЛЯ КЛИЕНТОВ -->
+<dialog id="complaintDialog">
+  <form id="complaintForm" class="formcard">
+    <div class="row between" style="margin-bottom:10px">
+      <h2 style="margin:0">🚨 Отправить жалобу</h2>
+      <button type="button" class="gray" onclick="$('complaintDialog').close()">✕</button>
+    </div>
+    <p class="tiny muted" style="margin-top:0">Ваша жалоба отправится напрямую администратору для проверки.</p>
+    <div class="field" style="margin-top:10px">
+      <label>Причина жалобы</label>
+      <select id="complaintReason">
+        <option value="Качество или свежесть товара">Качество или свежесть товара</option>
+        <option value="Ошибка в заказе или цене">Ошибка в заказе или цене</option>
+        <option value="Поведение в чате">Поведение в чате</option>
+        <option value="Доставка или обслуживание">Доставка или обслуживание</option>
+        <option value="Другое">Другое</option>
+      </select>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label>Ваше имя (если не вошли в профиль)</label>
+      <input id="complaintSenderName" placeholder="Ваше имя или телефон">
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label>Подробное описание жалобы</label>
+      <textarea id="complaintText" rows="4" required placeholder="Опишите, что произошло..."></textarea>
+    </div>
+    <div class="row between" style="margin-top:14px">
+      <button type="button" class="gray" onclick="$('complaintDialog').close()">Отмена</button>
+      <button type="submit" class="red">🚨 Отправить жалобу</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ДИАЛОГ КАРТОЧКИ ТОВАРА -->
+<dialog id="productDetailDialog">
+  <div class="formcard">
+    <div class="row between" style="margin-bottom:10px">
+      <h2 id="pdTitle" style="margin:0">Товар</h2>
+      <button type="button" class="gray" onclick="$('productDetailDialog').close()">✕</button>
+    </div>
+    <div id="pdBody"></div>
+  </div>
+</dialog>
+
+<!-- ДИАЛОГ НАСТРОЕК ПРОФИЛЯ КЛИЕНТА -->
+<dialog id="guestSettingsDialog">
+  <form id="guestSettingsForm" class="card formcard">
+    <div class="row between">
+      <h2 style="margin:0">Настройки моего профиля</h2>
+      <button type="button" class="gray" onclick="$('guestSettingsDialog').close()">✕</button>
+    </div>
+    <div class="field" style="margin-top:12px"><label>Ваше имя</label><input id="gsName" required></div>
+    <div class="field" style="margin-top:10px"><label>Ваш район</label><input id="gsArea" required></div>
+    <div class="field" style="margin-top:10px"><label>Номер телефона</label><input id="gsPhone" type="tel" required></div>
+    <div class="field" style="margin-top:10px"><label>Пароль входа</label><input id="gsPass" required></div>
+    <div class="row between" style="margin-top:14px">
+      <button type="button" class="gray" onclick="$('guestSettingsDialog').close()">Отмена</button>
+      <button type="submit">Сохранить изменения</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ДИАЛОГ РЕДАКТИРОВАНИЯ ТОВАРА + ПОИСК ФОТО ЧЕРЕЗ ИНТЕРНЕТ -->
+<dialog id="productDialog">
+  <form id="productForm" class="card formcard">
+    <div class="row between">
+      <h2 id="dlgTitle" style="margin:0">Новый товар</h2>
+      <button type="button" class="gray" id="dlgClose">✕</button>
+    </div>
+    <input type="hidden" id="pid">
+    <div class="field" style="margin-top:12px"><label>Название товара</label><input id="pname" required></div>
+    <div class="field" style="margin-top:10px">
+      <label>Раздел (категория товара)</label>
+      <input id="pcat" list="catSuggestions" placeholder="Например: Вода, Газировка, Соки, Энергетики..." required>
+      <datalist id="catSuggestions"></datalist>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="field"><label>Цена (₽)</label><input id="pprice" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div class="field"><label>Штрихкод / QR</label><input id="pcode"></div>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label>Описание товара</label>
+      <textarea id="pdesc" rows="2" placeholder="Объём, упаковка, вкус или примечание..."></textarea>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label>Ссылка на фото товара или эмодзи</label>
+      <div class="row" style="gap:6px">
+        <input id="pimg" placeholder="https://... или 🥤" style="flex:1">
+        <button type="button" class="green" onclick="searchPhotoOnlineForProduct()">🌐 Найти фото</button>
+      </div>
+      <div id="photoSearchResults" class="row" style="margin-top:8px;gap:8px"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="row" style="cursor:pointer;font-weight:600;font-size:14px">
+        <input type="checkbox" id="pinstock" checked style="width:18px;height:18px"> В наличии на складе
+      </label>
+    </div>
+    <div class="row between" style="margin-top:14px">
+      <button type="button" id="deleteP" class="red hide">Удалить товар</button>
+      <button type="submit">Сохранить товар</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ДИАЛОГ НАКЛАДНОЙ ЗАКАЗА (ДЛЯ АДМИНА) -->
+<dialog id="orderDialog">
+  <div class="formcard">
+    <div class="row between" style="margin-bottom:10px">
+      <h2 style="margin:0">Накладная заказа</h2>
+      <button type="button" class="gray" onclick="$('orderDialog').close()">✕</button>
+    </div>
+    <div id="orderInvoiceContent"></div>
+  </div>
+</dialog>
+
+<!-- ДИАЛОГ НАСТРОЕК АДМИНА: 5 ТЕМ (СЕБЕ ИЛИ ВСЕМ КЛИЕНТАМ), РАЗМЕР ТОВАРОВ ДЛЯ ВСЕХ, РЯДЫ, ОБНОВЛЕНИЕ 555 -->
+<dialog id="settingsDialog">
+  <form id="settingsForm" class="formcard">
+    <div class="row between">
+      <h2 style="margin:0">⚙ Темы, размер товаров и настройки</h2>
+      <button type="button" class="gray" onclick="$('settingsDialog').close()">✕</button>
+    </div>
+
+    <div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)">
+      <b style="font-size:14px">🎨 Выбор из 5 популярных тем (только для себя или всем клиентам)</b>
+      <div class="row" style="margin-top:8px">
+        <div class="field">
+          <label>Тема оформления</label>
+          <select id="setThemeSelect">
+            <option value="mountain">1. Горный родник (крем и лес)</option>
+            <option value="burgundy_glass">2. Глубокий бордо и стекло</option>
+            <option value="dark_graphite">3. Тёмный графит</option>
+            <option value="royal_sapphire">4. Королевский сапфир</option>
+            <option value="golden_sand">5. Золотой песок</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Кому применить тему</label>
+          <select id="setThemeScope">
+            <option value="self">Только для себя (админа)</option>
+            <option value="all_clients">Всем клиентам и себе</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)">
+      <b style="font-size:14px">📐 Размер товаров для всех и количество рядов вниз</b>
+      <div class="row" style="margin-top:8px">
+        <div class="field">
+          <label>Размер карточек товаров (для всех)</label>
+          <select id="setProdSizeForAll">
+            <option value="compact">Компактный размер</option>
+            <option value="medium">Средний размер</option>
+            <option value="large">Крупный размер</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ряды товаров вниз</label>
+          <select id="setCatalogCols">
+            <option value="1">1 ряд вниз</option>
+            <option value="2">2 ряда вниз</option>
+            <option value="3">3 ряда вниз</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--forest-soft);border:1.5px solid var(--forest);color:var(--text)">
+      <div class="row between">
+        <b>🔄 Обновление HTML-файла приложения (пароль 555)</b>
+        <button type="button" class="alt" onclick="openHtmlSourceUpdater()">Обновить файл</button>
+      </div>
+      <div class="tiny" style="margin-top:4px">Введите пароль 555, вставьте новый полный HTML-код — старый код заменится на новый и сохранится автоматически.</div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label>Название приложения в шапке</label>
+      <input id="setAppTitle" required>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label>Подзаголовок приложения</label>
+      <input id="setAppSubtitle">
+    </div>
+
+    <div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)">
+      <b style="font-size:14px">📢 Реклама / Объявление в самом верху экрана</b>
+      <div class="field" style="margin-top:8px">
+        <label>Режим отображения объявления</label>
+        <select id="setPromoMode">
+          <option value="off">Выключено (не показывать)</option>
+          <option value="ticker">Бегущая строка в самом верху</option>
+          <option value="banner">Красивая табличка на главном экране</option>
+          <option value="both">И бегущая строка, и табличка</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label>Заголовок таблички (необязательно)</label>
+        <input id="setPromoTitle" placeholder="Например: Акция дня / Важное объявление">
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label>Текст рекламы или объявления для всех клиентов</label>
+        <textarea id="setPromoText" rows="2" placeholder="Введите текст бегущей строки или объявления..."></textarea>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label>Лимит долга на одного клиента (₽, 0 — без лимита)</label>
+      <input id="setDebtLimit" type="number" min="0" step="1">
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label>Пароль администратора</label>
+      <input id="setAdminPass" required>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label>Сбросить или изменить пароль любого клиента</label>
+      <select id="setClientSelect" onchange="fillSelectedClientPass()"></select>
+    </div>
+    <div class="field" style="margin-top:8px">
+      <label>Новый пароль выбранного клиента</label>
+      <input id="setClientNewPass" placeholder="Введите новый пароль клиента">
+    </div>
+    <div class="row between" style="margin-top:14px">
+      <button type="button" class="gray" onclick="$('settingsDialog').close()">Отмена</button>
+      <button type="submit">Сохранить настройки</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ДИАЛОГ ОБНОВЛЕНИЯ ПОЛНОГО HTML-КОДА ПОД ПАРОЛЕМ 555 -->
+<dialog id="htmlUpdateDialog">
+  <div class="formcard">
+    <div class="row between">
+      <h2 style="margin:0">🔄 Обновление полного HTML-кода</h2>
+      <button type="button" class="gray" onclick="$('htmlUpdateDialog').close()">✕</button>
+    </div>
+    <div id="htmlUpdatePassStep" style="margin-top:12px">
+      <label class="tiny muted">Введите пароль обновления (555)</label>
+      <div class="row" style="margin-top:6px">
+        <input id="htmlUpdatePassInput" type="password" placeholder="Введите 555">
+        <button type="button" onclick="verifyHtmlUpdatePass()">Открыть поле кода</button>
+      </div>
+      <p id="htmlUpdatePassErr" class="tiny bad hide" style="padding:7px;border-radius:8px;margin-top:8px"></p>
+    </div>
+    <div id="htmlUpdateCodeStep" class="hide" style="margin-top:12px">
+      <label class="tiny muted">Вставьте новый полный HTML-код (&lt;!doctype html&gt;...):</label>
+      <textarea id="newFullHtmlInput" rows="10" placeholder="Вставьте полный новый HTML-код сюда..." style="margin-top:6px;font-family:monospace;font-size:12px"></textarea>
+      <div class="row between" style="margin-top:12px">
+        <button type="button" class="gray" onclick="$('htmlUpdateDialog').close()">Отмена</button>
+        <button type="button" class="green" onclick="applyNewFullHtmlCode()">💾 Применить и сохранить авто</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ДИАЛОГ РЕЕСТРА КЛИЕНТОВ -->
+<dialog id="clientsRegistryDialog">
+  <div class="formcard">
+    <div class="row between" style="margin-bottom:10px">
+      <div>
+        <h2 style="margin:0">👥 Зарегистрированные клиенты</h2>
+        <div id="clientsRegistrySummary" class="tiny muted"></div>
+      </div>
+      <button type="button" class="gray" onclick="$('clientsRegistryDialog').close()">✕</button>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <input id="registrySearch" placeholder="Поиск клиента по имени, телефону, району или дате..." oninput="renderClientsRegistryModal()">
+    </div>
+    <div id="clientsRegistryList"></div>
+  </div>
+</dialog>
+
+<!-- ДИАЛОГ ДЛЯ КНОПОК НАВЕРХУ (КЛИЕНТЫ И ДОЛГИ / ОТЧЁТЫ) -->
+<dialog id="topSectionDialog">
+  <div class="formcard">
+    <div class="row between" style="margin-bottom:10px">
+      <h2 id="topSectionTitle" style="margin:0">Раздел</h2>
+      <button type="button" class="gray" onclick="$('topSectionDialog').close()">✕</button>
+    </div>
+    <div id="topSectionBody"></div>
+  </div>
+</dialog>
+
+<!-- ПОЛНОЭКРАННАЯ ДОСКА ДЛЯ РИСОВАНИЯ (ОТКРЫВАЕТСЯ ПО 5 НАЖАТИЯМ НА ANII329126) -->
+<div id="drawOverlay">
+  <div class="draw-top">
+    <div class="draw-tools">
+      <b style="letter-spacing:.08em;font-size:13px;color:#93c5fd;margin-right:4px">ANII BOARD</b>
+      <button class="d-btn active" data-tool="pen" onclick="setDrawTool('pen',this)">✎ Кисть</button>
+      <button class="d-btn" data-tool="marker" onclick="setDrawTool('marker',this)">🖍 Маркер</button>
+      <button class="d-btn" data-tool="fill" onclick="setDrawTool('fill',this)">🪣 Заливка</button>
+      <button class="d-btn" data-tool="line" onclick="setDrawTool('line',this)">╱ Линия</button>
+      <button class="d-btn" data-tool="rect" onclick="setDrawTool('rect',this)">▭ Рамка</button>
+      <button class="d-btn" data-tool="circle" onclick="setDrawTool('circle',this)">◯ Круг</button>
+      <button class="d-btn" data-tool="text" onclick="setDrawTool('text',this)">T Текст</button>
+      <button class="d-btn" data-tool="eraser" onclick="setDrawTool('eraser',this)">⌫ Ластик</button>
+    </div>
+    <div class="draw-tools">
+      <button class="d-btn" onclick="drawUndo()">↶ Назад</button>
+      <button class="d-btn" onclick="drawRedo()">↷ Вперёд</button>
+      <button class="d-btn" onclick="toggleDrawBg()">🌓 Фон</button>
+      <button class="d-btn" onclick="saveDrawPng()">💾 PNG</button>
+      <button class="d-btn danger" onclick="clearDrawCanvas()">🗑 Очистить</button>
+      <button class="d-btn" style="background:#ef4444;border-color:#f87171" onclick="closeDrawBoard()">✕ Закрыть</button>
+    </div>
+  </div>
+  <div class="draw-subbar">
+    <span>Цвет:</span>
+    <button class="swatch active" style="background:#0f172a" onclick="setDrawColor('#0f172a',this)"></button>
+    <button class="swatch" style="background:#dc2626" onclick="setDrawColor('#dc2626',this)"></button>
+    <button class="swatch" style="background:#2563eb" onclick="setDrawColor('#2563eb',this)"></button>
+    <button class="swatch" style="background:#16a34a" onclick="setDrawColor('#16a34a',this)"></button>
+    <button class="swatch" style="background:#eab308" onclick="setDrawColor('#eab308',this)"></button>
+    <button class="swatch" style="background:#9333ea" onclick="setDrawColor('#9333ea',this)"></button>
+    <button class="swatch" style="background:#ffffff" onclick="setDrawColor('#ffffff',this)"></button>
+    <input type="color" id="drawColorPicker" value="#0f172a" onchange="setDrawColor(this.value)" style="width:32px;height:26px;padding:0;border:0;background:none">
+    <span style="margin-left:6px">Толщина:</span>
+    <input type="range" id="drawSize" min="1" max="42" value="4" style="width:110px;padding:0">
+    <span id="drawSizeVal">4px</span>
+    <label class="row" style="gap:4px;cursor:pointer;margin-left:6px">
+      <input type="checkbox" id="drawGridToggle" onchange="redrawCanvasFromHistory()" style="width:15px;height:15px"> Сетка
+    </label>
+  </div>
+  <div id="drawCanvasWrap">
+    <canvas id="drawCanvas"></canvas>
+  </div>
+</div>
+
+<script>
+const defaultCatalog = [
+  // Вода
+  {name:"Вода «Талих»", category:"Вода", icon:"💧"},
+  {name:"Вода «Талих Sport»", category:"Вода", icon:"💧"},
+  {name:"Минеральная вода «Рычал-Су»", category:"Вода", icon:"🏔"},
+  {name:"Минеральная вода «Нарзан»", category:"Вода", icon:"🏔"},
+  {name:"Borjomi", category:"Вода", icon:"🫙"},
+  {name:"Ессентуки №4", category:"Вода", icon:"🫙"},
+  {name:"Питьевая вода", category:"Вода", icon:"💧"},
+  // Газированные напитки
+  {name:"Coca-Cola Classic", category:"Газированные напитки", icon:"🥤"},
+  {name:"Coca-Cola", category:"Газированные напитки", icon:"🥤"},
+  {name:"Pepsi", category:"Газированные напитки", icon:"🥤"},
+  {name:"Добрый Cola", category:"Газированные напитки", icon:"🥤"},
+  {name:"Fanta Апельсин", category:"Газированные напитки", icon:"🍊"},
+  {name:"Mirinda Апельсин", category:"Газированные напитки", icon:"🍊"},
+  {name:"Mirinda Зелёное яблоко", category:"Газированные напитки", icon:"🍏"},
+  {name:"7UP Лимон-лайм", category:"Газированные напитки", icon:"🍋"},
+  {name:"Sprite", category:"Газированные напитки", icon:"🍋"},
+  {name:"Mountain Dew", category:"Газированные напитки", icon:"🥤"},
+  {name:"Royal Гранат", category:"Газированные напитки", icon:"🍷"},
+  {name:"Kinza Cola", category:"Газированные напитки", icon:"🥤"},
+  {name:"Kinza Лимон-лайм", category:"Газированные напитки", icon:"🍋"},
+  {name:"Kinza Гранат", category:"Газированные напитки", icon:"🍷"},
+  {name:"Kinza Чёрная смородина", category:"Газированные напитки", icon:"🫐"},
+  {name:"Milaf Cola", category:"Газированные напитки", icon:"🥤"},
+  // Лимонады и напитки
+  {name:"Deneb Апельсин", category:"Лимонады и напитки", icon:"🍊"},
+  {name:"Deneb Груша", category:"Лимонады и напитки", icon:"🍐"},
+  {name:"Deneb Кола", category:"Лимонады и напитки", icon:"🥤"},
+  {name:"Deneb Тархун", category:"Лимонады и напитки", icon:"🌿"},
+  {name:"Deneb Манго", category:"Лимонады и напитки", icon:"🥭"},
+  {name:"Deneb Мохито", category:"Лимонады и напитки", icon:"🍃"},
+  {name:"Dinastiya Груша", category:"Лимонады и напитки", icon:"🍐"},
+  {name:"Dinastiya Блю Кюрасао", category:"Лимонады и напитки", icon:"🩵"},
+  {name:"Mendi Лимонад", category:"Лимонады и напитки", icon:"🍋"},
+  {name:"Aloe Vera", category:"Лимонады и напитки", icon:"🌵"},
+  {name:"Safran Aloe Vera Манго", category:"Лимонады и напитки", icon:"🥭"},
+  {name:"Isaev Гуава", category:"Лимонады и напитки", icon:"🍹"},
+  {name:"Barbican", category:"Лимонады и напитки", icon:"🍺"},
+  {name:"Pootka Vitamin C", category:"Лимонады и напитки", icon:"🍊"},
+  {name:"Лимонад «Мохито»", category:"Лимонады и напитки", icon:"🍃"},
+  {name:"Лимонад «Мохито» клубничный", category:"Лимонады и напитки", icon:"🍓"},
+  {name:"Лимонад «От винта!»", category:"Лимонады и напитки", icon:"🥤"},
+  {name:"Лимонад «Волчок»", category:"Лимонады и напитки", icon:"🥤"},
+  {name:"Лимонад «Груша»", category:"Лимонады и напитки", icon:"🍐"},
+  {name:"Лимонад «Натахтари»", category:"Лимонады и напитки", icon:"🍋"},
+  {name:"Лимонад «Шампань»", category:"Лимонады и напитки", icon:"🥂"},
+  {name:"Лимонад мята-лайм", category:"Лимонады и напитки", icon:"🍃"},
+  {name:"Лимонад лавандовый", category:"Лимонады и напитки", icon:"💜"},
+  {name:"Напиток «Мохито» ягодный", category:"Лимонады и напитки", icon:"🫐"},
+  {name:"Напиток Let's Be", category:"Лимонады и напитки", icon:"🥤"},
+  {name:"Напиток с манго и персиком", category:"Лимонады и напитки", icon:"🍑"},
+  {name:"Безалкогольный Мохито", category:"Лимонады и напитки", icon:"🍃"},
+  {name:"Детский коктейль «Радуга»", category:"Лимонады и напитки", icon:"🌈"},
+  // Соки, нектары и чай
+  {name:"Сок Buko Мультифрукт", category:"Соки, нектары и чай", icon:"🧃"},
+  {name:"Сок Buko Виноград", category:"Соки, нектары и чай", icon:"🍇"},
+  {name:"Сок «Сочная долина»", category:"Соки, нектары и чай", icon:"🧃"},
+  {name:"Сок «100% Gold» Вишня", category:"Соки, нектары и чай", icon:"🍒"},
+  {name:"Нектар Barinoff Мультифрукт", category:"Соки, нектары и чай", icon:"🧃"},
+  {name:"Нектар Barinoff Персик", category:"Соки, нектары и чай", icon:"🍑"},
+  {name:"Нектар Barinoff Яблоко", category:"Соки, нектары и чай", icon:"🍎"},
+  {name:"Нектар Barinoff Гранат", category:"Соки, нектары и чай", icon:"🍷"},
+  {name:"Нектар Сулак", category:"Соки, нектары и чай", icon:"🧃"},
+  {name:"Добрый Pulpy Апельсин", category:"Соки, нектары и чай", icon:"🍊"},
+  {name:"Jumper Team", category:"Соки, нектары и чай", icon:"🧃"},
+  {name:"Сады Придонья", category:"Соки, нектары и чай", icon:"🍏"},
+  {name:"Компот абрикосовый", category:"Соки, нектары и чай", icon:"🫙"},
+  {name:"Ягодный компот", category:"Соки, нектары и чай", icon:"🫐"},
+  {name:"Апельсиновый фреш", category:"Соки, нектары и чай", icon:"🍊"},
+  {name:"Гранатовый сок", category:"Соки, нектары и чай", icon:"🍷"},
+  {name:"Яблочный сок", category:"Соки, нектары и чай", icon:"🍎"},
+  {name:"Вишнёвый нектар", category:"Соки, нектары и чай", icon:"🍒"},
+  {name:"Клюквенный морс", category:"Соки, нектары и чай", icon:"🫐"},
+  {name:"Lipton Ice Tea Персик", category:"Соки, нектары и чай", icon:"🧊"},
+  {name:"Lipton Ice Tea Зелёный", category:"Соки, нектары и чай", icon:"🍵"},
+  // Энергетики и спорт
+  {name:"Profi Sport Isotonic", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Profi Sport L-Carnitine", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Profi Sport BCAA", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Pro Sport", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Adrenaline Rush", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Red Bull", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Flash Up Energy Original", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Gorilla Energy", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Lit Energy Original", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Lit Energy Манго", category:"Энергетики и спорт", icon:"🥭"},
+  {name:"Lit Energy Ягодный", category:"Энергетики и спорт", icon:"🫐"},
+  {name:"Lit Energy Черника", category:"Энергетики и спорт", icon:"🫐"},
+  {name:"Drive Me Original", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Dragon Sport", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Энергетик с грейпфрутом", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Энергетик в чёрной банке с пламенем", category:"Энергетики и спорт", icon:"🔥"},
+  {name:"Энергетик в серебристой банке", category:"Энергетики и спорт", icon:"⚡"},
+  {name:"Энергетик сине-жёлтый", category:"Энергетики и спорт", icon:"⚡"}
+];
+
+const DBKEY = 'shop_full_local_v8_phone';
+const OVERRIDE_HTML_KEY = 'shop_custom_html_override_v1';
+const ADMIN_PERSIST_KEY = 'shop_admin_logged_in_v8_phone';
+const ADMIN_SELF_THEME_KEY = 'shop_admin_self_theme_v8_phone';
+const CHAT_UNLOCK_KEY = 'shop_chat_unlocked_v8_phone';
+let currentOpenClientKey = null;
+
+let db = {
+  settings: {
+    appTitle: 'Горный родник',
+    appSubtitle: 'Натуральные напитки · каталог · заказы клиентов',
+    adminPassword: '555',
+    promoMode: 'off',
+    promoTitle: 'Объявление',
+    promoText: '',
+    debtLimit: 0,
+    theme: 'mountain',
+    themeScope: 'all_clients',
+    prodSize: 'medium',
+    catalogCols: 1,
+    blinkTarget: '',
+    musicPingAt: 0,
+    chatRules: {
+      chatEnabled: true,
+      allowLinks: false,
+      allowCaps: true,
+      allowEmoji: true,
+      blockSwear: false,
+      swearWords: 'мат, дурак, идиот, сволочь, тварь, хер, бля, сука'
+    }
+  },
+  products: [],
+  clients: [],
+  orders: [],
+  chatMessages: [],
+  complaints: []
+};
+
+let cart = {};
+let profile = null;
+let adminOn = false;
+let selectedCategory = 'ALL';
+let stream = null, detector = null, mode = 'lookup', raf = 0, lastSeen = '', lastSound = 0;
+let reportPeriod = 'day';
+let currentOpenOrderId = null;
+let lastHandledMusicPing = 0;
+let chatUnlockedForClient = false;
+
+const $ = id => document.getElementById(id);
+const rub = n => Number(n || 0).toLocaleString('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ₽';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function hapticPulse(ms = 35) {
+  try {
+    if (navigator.vibrate) navigator.vibrate(ms);
+  } catch (e) {}
+}
+
+function setAdminSessionPersistent(active) {
+  adminOn = Boolean(active);
+  try {
+    if (adminOn) {
+      localStorage.setItem(ADMIN_PERSIST_KEY, '1');
+      sessionStorage.setItem(ADMIN_PERSIST_KEY, '1');
+    } else {
+      localStorage.removeItem(ADMIN_PERSIST_KEY);
+      sessionStorage.removeItem(ADMIN_PERSIST_KEY);
+    }
+  } catch (e) {}
+}
+
+function getEffectiveTheme() {
+  const globalTheme = db.settings.theme || 'mountain';
+  const scope = db.settings.themeScope || 'all_clients';
+  if (adminOn) {
+    try {
+      const selfTheme = localStorage.getItem(ADMIN_SELF_THEME_KEY);
+      if (selfTheme) return selfTheme;
+    } catch (e) {}
+    return globalTheme;
+  }
+  return scope === 'all_clients' ? globalTheme : 'mountain';
+}
+
+function applyTheme() {
+  document.body.setAttribute('data-theme', getEffectiveTheme());
+  document.body.setAttribute('data-prod-size', db.settings.prodSize || 'medium');
+  const cols = [1, 2, 3].includes(Number(db.settings.catalogCols)) ? Number(db.settings.catalogCols) : 1;
+  const catEl = $('catalog');
+  if (catEl) {
+    catEl.classList.remove('cols-1', 'cols-2', 'cols-3');
+    catEl.classList.add('cols-' + cols);
+  }
+  const rowsSel = $('rowsPerView');
+  if (rowsSel && String(rowsSel.value) !== String(cols)) {
+    rowsSel.value = String(cols);
+  }
+}
+
+function setCatalogColumns(val) {
+  const cols = [1, 2, 3].includes(Number(val)) ? Number(val) : 1;
+  db.settings.catalogCols = cols;
+  persist();
+}
+
+function savePhoneState() {
+  const payloadStr = JSON.stringify(db);
+  try { localStorage.setItem(DBKEY, payloadStr); } catch (e) {}
+  try { localStorage.setItem('shop_full_local_v7', payloadStr); } catch (e) {}
+  try { sessionStorage.setItem(DBKEY, payloadStr); } catch (e) {}
+  if (adminOn) {
+    try { localStorage.setItem(ADMIN_PERSIST_KEY, '1'); } catch (e) {}
+  }
+  if (profile) {
+    try { localStorage.setItem(DBKEY + '_profile', JSON.stringify(profile)); } catch (e) {}
+  } else {
+    try { localStorage.removeItem(DBKEY + '_profile'); } catch (e) {}
+  }
+}
+
+window.getDbState = () => db;
+window.applyCloudPayload = (rawStr) => {
+  try {
+    const parsed = JSON.parse(rawStr);
+    if (!parsed || !Array.isArray(parsed.products)) return;
+    hydrateFromObj(parsed);
+    savePhoneState();
+    applyTheme();
+    checkMusicPing();
+    paint();
+    if ($('orderDialog').open && currentOpenClientKey) {
+      renderClientInvoicesModal();
+    }
+    if ($('clientsRegistryDialog').open) {
+      renderClientsRegistryModal();
+    }
+  } catch (e) {}
+};
+
+function hydrateFromObj(raw) {
+  const prevPing = db.settings.musicPingAt || 0;
+  const incomingRules = raw.settings?.chatRules || {};
+  db.settings = {
+    appTitle: raw.settings?.appTitle || 'Горный родник',
+    appSubtitle: raw.settings?.appSubtitle || 'Натуральные напитки · каталог · заказы клиентов',
+    adminPassword: raw.settings?.adminPassword || '555',
+    promoMode: raw.settings?.promoMode || 'off',
+    promoTitle: raw.settings?.promoTitle || 'Объявление',
+    promoText: raw.settings?.promoText || '',
+    debtLimit: Number(raw.settings?.debtLimit || 0),
+    theme: raw.settings?.theme || (raw.settings?.darkTheme ? 'dark_graphite' : 'mountain'),
+    themeScope: raw.settings?.themeScope || 'all_clients',
+    prodSize: ['compact', 'medium', 'large'].includes(raw.settings?.prodSize) ? raw.settings.prodSize : 'medium',
+    catalogCols: [1, 2, 3].includes(Number(raw.settings?.catalogCols)) ? Number(raw.settings.catalogCols) : 1,
+    blinkTarget: raw.settings?.blinkTarget || '',
+    musicPingAt: Math.max(prevPing, Number(raw.settings?.musicPingAt || 0)),
+    chatRules: {
+      chatEnabled: incomingRules.chatEnabled !== false,
+      allowLinks: incomingRules.allowLinks === true,
+      allowCaps: incomingRules.allowCaps !== false,
+      allowEmoji: incomingRules.allowEmoji !== false,
+      blockSwear: incomingRules.blockSwear === true,
+      swearWords: typeof incomingRules.swearWords === 'string'
+        ? incomingRules.swearWords
+        : 'мат, дурак, идиот, сволочь, тварь, хер, бля, сука'
+    }
+  };
+  db.products = (raw.products || []).map((p, i) => ({
+    id: p.id || ('t' + (i + 1)),
+    name: p.name,
+    category: p.category || 'Разное',
+    price: p.price ?? '',
+    code: p.code || '',
+    desc: p.desc || '',
+    image: p.image || p.icon || '🥤',
+    inStock: p.inStock !== false
+  }));
+  db.clients = (raw.clients || []).map(c => ({
+    id: c.id || ('c' + Date.now() + Math.random()),
+    name: c.name || '',
+    area: c.area || '',
+    phone: c.phone || '',
+    password: c.password || '',
+    debt: Number(c.debt || 0),
+    status: c.status || 'active',
+    chatBanned: c.chatBanned === true,
+    chatPassword: c.chatPassword || '',
+    registeredAt: c.registeredAt || new Date().toLocaleString('ru-RU'),
+    registeredISO: c.registeredISO || new Date().toISOString(),
+    messages: Array.isArray(c.messages) ? c.messages : []
+  }));
+  db.orders = (raw.orders || []).map(o => ({
+    ...o,
+    seenByAdmin: o.seenByAdmin === true,
+    readySeenByClient: o.readySeenByClient === true
+  }));
+  db.chatMessages = Array.isArray(raw.chatMessages) ? raw.chatMessages : [];
+  db.complaints = Array.isArray(raw.complaints) ? raw.complaints : [];
+}
+
+function persist(skipCloud = false) {
+  applyTheme();
+  savePhoneState();
+  if (!skipCloud && window.firebaseSync && window.firebaseSync.ready) {
+    window.firebaseSync.push(db);
+  }
+  paint();
+}
+
+function init() {
+  try {
+    if (localStorage.getItem(ADMIN_PERSIST_KEY) === '1' || sessionStorage.getItem(ADMIN_PERSIST_KEY) === '1') {
+      adminOn = true;
+    }
+  } catch (e) {}
+
+  try {
+    if (sessionStorage.getItem(CHAT_UNLOCK_KEY) === '1') {
+      chatUnlockedForClient = true;
+    }
+  } catch (e) {}
+
+  try {
+    let raw = JSON.parse(localStorage.getItem(DBKEY))
+      || JSON.parse(localStorage.getItem('shop_full_local_v7'))
+      || JSON.parse(sessionStorage.getItem(DBKEY));
+    if (raw && Array.isArray(raw.products) && raw.products.length) {
+      hydrateFromObj(raw);
+    } else {
+      db.products = defaultCatalog.map((item, i) => ({
+        id: 't' + (i + 1),
+        name: item.name,
+        category: item.category,
+        price: '',
+        code: '',
+        desc: '',
+        image: item.icon || '🥤',
+        inStock: true
+      }));
+    }
+  } catch (e) {
+    db.products = defaultCatalog.map((item, i) => ({
+      id: 't' + (i + 1),
+      name: item.name,
+      category: item.category,
+      price: '',
+      code: '',
+      desc: '',
+      image: item.icon || '🥤',
+      inStock: true
+    }));
+  }
+
+  try {
+    let savedProf = JSON.parse(localStorage.getItem(DBKEY + '_profile')) || JSON.parse(localStorage.getItem('shop_full_local_v7_profile'));
+    if (savedProf) {
+      let fresh = db.clients.find(c => c.id === savedProf.id || c.phone === savedProf.phone);
+      profile = fresh || savedProf;
+    }
+  } catch (e) {}
+
+  lastHandledMusicPing = Number(db.settings.musicPingAt || 0);
+
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  $('repDate').value = `${yyyy}-${mm}-${dd}`;
+  $('repMonth').value = `${yyyy}-${mm}`;
+  let yearsHtml = '';
+  for (let y = yyyy; y >= yyyy - 5; y--) {
+    yearsHtml += `<option value="${y}">${y} год</option>`;
+  }
+  $('repYear').innerHTML = yearsHtml;
+
+  if (adminOn) {
+    $('adminLogin').classList.add('hide');
+    $('adminArea').classList.remove('hide');
+    go('admin');
+  }
+
+  applyTheme();
+  paint();
+}
+
+/* 10 НАЖАТИЙ НА НАДПИСЬ В ШАПКЕ -> ОТКРЫТИЕ ВХОДА АДМИНИСТРАТОРА (ПАРОЛЬ 555) */
+let headerTitleTaps = 0;
+let headerTitleTimer = null;
+$('appTitleDisplay').onclick = () => {
+  headerTitleTaps++;
+  clearTimeout(headerTitleTimer);
+  headerTitleTimer = setTimeout(() => { headerTitleTaps = 0; }, 2200);
+  hapticPulse(18);
+  if (headerTitleTaps >= 10) {
+    headerTitleTaps = 0;
+    go('admin');
+    if (!adminOn) {
+      $('adminLogin').classList.remove('hide');
+      $('adminPass').focus();
+      alert('Открыт вход администратора. Введите пароль 555.');
+    }
+  }
+};
+
+/* ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК */
+function go(tab) {
+  if (tab === 'admin' && !adminOn) {
+    $('adminLogin').classList.remove('hide');
+    $('adminArea').classList.add('hide');
+  }
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tab));
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+  if (tab === 'account' && profile) {
+    let changed = false;
+    db.orders.forEach(o => {
+      if ((o.clientId === profile.id || o.client.phone === profile.phone) && o.status === 'Готов' && !o.readySeenByClient) {
+        o.readySeenByClient = true;
+        changed = true;
+      }
+    });
+    let clientRec = db.clients.find(c => c.id === profile.id || c.phone === profile.phone);
+    if (clientRec && Array.isArray(clientRec.messages)) {
+      clientRec.messages.forEach(m => {
+        if (!m.read) { m.read = true; changed = true; }
+      });
+    }
+    if (changed) savePhoneState();
+    paintMyOrders();
+    updateNotificationBadges();
+  }
+
+  if (tab === 'chatPanel') {
+    paintChatPanel();
+  }
+
+  if (tab === 'admin') {
+    if (adminOn) markAdminOrdersSeen();
+    paintAdmin();
+  }
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.tab));
+
+function markAdminOrdersSeen() {
+  let changed = false;
+  db.orders.forEach(o => {
+    if (!o.seenByAdmin) {
+      o.seenByAdmin = true;
+      changed = true;
+    }
+  });
+  if (changed) savePhoneState();
+  updateNotificationBadges();
+}
+
+function updateNotificationBadges() {
+  const unseenAdminOrders = db.orders.filter(o => !o.seenByAdmin).length;
+  $('adminNewBadge').textContent = unseenAdminOrders;
+  $('adminNewBadge').classList.toggle('hide', unseenAdminOrders === 0);
+
+  if (!profile) {
+    $('myNotifBadge').classList.add('hide');
+    return;
+  }
+  let clientRec = db.clients.find(c => c.id === profile.id || c.phone === profile.phone) || profile;
+  let unseenReady = db.orders.filter(o =>
+    (o.clientId === clientRec.id || o.client.phone === clientRec.phone) &&
+    o.status === 'Готов' && !o.readySeenByClient
+  ).length;
+  let unreadMsgs = (clientRec.messages || []).filter(m => !m.read).length;
+  let totalNotifs = unseenReady + unreadMsgs;
+  $('myNotifBadge').textContent = totalNotifs;
+  $('myNotifBadge').classList.toggle('hide', totalNotifs === 0);
+}
+
+function cleanPhoneForTel(phone) {
+  return String(phone || '').replace(/[^\d+]/g, '');
+}
+function cleanPhoneForWa(phone) {
+  let digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('8')) digits = '7' + digits.slice(1);
+  return digits;
+}
+
+function renderThumbHtml(imgVal) {
+  const v = String(imgVal || '🥤').trim();
+  if (/^https?:\/\//i.test(v) || v.startsWith('data:image/')) {
+    return `<img src="${esc(v)}" alt="">`;
+  }
+  return esc(v || '🥤');
+}
+
+function openProductDetail(prodId) {
+  const p = db.products.find(x => x.id === prodId);
+  if (!p) return;
+  const out = p.inStock === false;
+  const inCartQty = Number(cart[p.id] || 0);
+  $('pdTitle').textContent = p.name;
+  $('pdBody').innerHTML = `
+    <div class="row" style="gap:14px;align-items:flex-start">
+      <div class="prod-thumb" style="width:76px;height:76px;font-size:34px">${renderThumbHtml(p.image)}</div>
+      <div style="flex:1;min-width:180px">
+        <div class="row" style="gap:6px">
+          <span class="pill-cat">${esc(p.category || 'Разное')}</span>
+          ${out ? '<span class="pill-out">Нет в наличии / закончился</span>' : '<span class="pill-in">В наличии</span>'}
+        </div>
+        <div class="price" style="font-size:20px;margin-top:8px">${p.price !== '' ? rub(p.price) : '<span class="muted">Цена не указана</span>'}</div>
+        <div class="meta" style="margin-top:4px">Код товара: <b>${p.code ? esc(p.code) : 'не указан'}</b></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-2);font-size:14px">
+      <b>Описание товара:</b>
+      <div style="margin-top:4px">${p.desc ? esc(p.desc) : '<span class="muted">Описание не добавлено.</span>'}</div>
+    </div>
+    <div class="row between" style="margin-top:16px">
+      <button type="button" class="gray" onclick="$('productDetailDialog').close()">Закрыть</button>
+      <div class="row">
+        ${adminOn ? `<button type="button" class="alt" onclick="$('productDetailDialog').close();editP('${p.id}')">Редактировать</button>` : ''}
+        ${out ? `<button type="button" disabled>Закончился</button>` : (inCartQty > 0
+          ? `<div class="cart-step-group"><button type="button" class="cart-step-btn gray" onclick="qty('${p.id}',-1);openProductDetail('${p.id}')">−</button><span class="cart-step-num">${inCartQty}</span><button type="button" class="cart-step-btn alt" onclick="qty('${p.id}',1);openProductDetail('${p.id}')">＋</button></div>`
+          : `<button type="button" onclick="addCart('${p.id}', this);openProductDetail('${p.id}')">В корзину</button>`)}
+      </div>
+    </div>
+  `;
+  $('productDetailDialog').showModal();
+}
+
+/* РЕКЛАМА / БЕГУЩАЯ СТРОКА / ТАБЛИЧКА */
+function paintPromo() {
+  const mode = db.settings.promoMode || 'off';
+  const text = (db.settings.promoText || '').trim();
+  const title = (db.settings.promoTitle || 'Объявление').trim();
+  const wrap = $('promoContainer');
+
+  if (mode === 'off' || !text) {
+    wrap.classList.add('hide');
+    wrap.innerHTML = '';
+    return;
+  }
+
+  let html = '';
+  if (mode === 'ticker' || mode === 'both') {
+    html += `<div class="ticker-bar" style="${mode === 'both' ? 'margin-bottom:8px' : ''}">
+      <span class="ticker-tag">📢 ${esc(title)}</span>
+      <div class="ticker-track"><span class="ticker-text">${esc(text)}</span></div>
+    </div>`;
+  }
+  if (mode === 'banner' || mode === 'both') {
+    html += `<div class="banner-board">
+      <div>
+        <b>📢 ${esc(title)}</b>
+        <div style="font-size:14px">${esc(text)}</div>
+      </div>
+    </div>`;
+  }
+  wrap.innerHTML = html;
+  wrap.classList.remove('hide');
+}
+
+function getClientDebtStyle(debt, maxDebt) {
+  const d = Number(debt || 0);
+  if (d <= 0) {
+    return {
+      bg: '#e0f2fe',
+      border: '#38bdf8',
+      text: '#0369a1',
+      badgeBg: '#0284c7',
+      badgeText: '#ffffff',
+      label: 'Без долга (0 ₽)'
+    };
+  }
+  const ratio = maxDebt > 0 ? Math.min(1, Math.max(0, d / maxDebt)) : 1;
+  const hue = Math.round(52 * (1 - ratio));
+  return {
+    bg: `hsl(${hue}, 95%, 94%)`,
+    border: `hsl(${hue}, 85%, 52%)`,
+    text: `hsl(${hue}, 80%, 28%)`,
+    badgeBg: `hsl(${hue}, 85%, 46%)`,
+    badgeText: '#ffffff',
+    label: `Долг: ${rub(d)}`
+  };
+}
+
+function getMaxDebt() {
+  return db.clients.reduce((m, c) => Math.max(m, Number(c.debt || 0)), 0);
+}
+
+function getCategories() {
+  let set = new Set();
+  db.products.forEach(p => set.add((p.category || 'Разное').trim() || 'Разное'));
+  return Array.from(set);
+}
+
+function setCategoryFilter(cat) {
+  selectedCategory = cat;
+  paint();
+}
+
+/* ПРИМЕНЕНИЕ МОРГАНИЯ КРАСНЫМ ЦВЕТОМ ВЫБРАННОЙ КНОПКИ У КЛИЕНТОВ */
+function applyClientBlinkClasses() {
+  const target = adminOn ? '' : (db.settings.blinkTarget || '');
+  const map = [
+    ['shop_tab', document.querySelector('.tab[data-tab="shop"]')],
+    ['cart_tab', document.querySelector('.tab[data-tab="cart"]')],
+    ['account_tab', document.querySelector('.tab[data-tab="account"]')],
+    ['chat_tab', document.querySelector('.tab[data-tab="chatPanel"]')],
+    ['checkout_btn', $('checkout')],
+    ['empty_cart_btn', $('emptyCart')],
+    ['scanner_btn', $('openScanner')],
+    ['save_profile_btn', $('saveProfile')],
+    ['complaint_btn', $('complaintOpenBtn')]
+  ];
+  map.forEach(([key, el]) => {
+    if (!el) return;
+    el.classList.toggle('client-blink-red', target === key);
+  });
+  document.querySelectorAll('.add-cart-prod-btn').forEach(btn => {
+    btn.classList.toggle('client-blink-red', target === 'all_add_cart');
+  });
+}
+
+/* МУЗЫКА НА 3 СЕКУНДЫ У ВСЕХ КЛИЕНТОВ ПО КНОПКЕ АДМИНА */
+function playPleasantThreeSecMusic() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [
+      {f: 523.25, t: 0.0, d: 0.42},
+      {f: 659.25, t: 0.42, d: 0.42},
+      {f: 783.99, t: 0.84, d: 0.45},
+      {f: 659.25, t: 1.30, d: 0.42},
+      {f: 880.00, t: 1.72, d: 0.55},
+      {f: 783.99, t: 2.28, d: 0.68}
+    ];
+    notes.forEach(n => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + n.t);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + n.t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + n.t + n.d);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + n.t);
+      osc.stop(ctx.currentTime + n.t + n.d + 0.02);
+    });
+    setTimeout(() => { ctx.close().catch(() => {}); }, 3200);
+  } catch (e) {}
+}
+
+function triggerClientsMusicPing() {
+  if (!adminOn) return;
+  const ts = Date.now();
+  db.settings.musicPingAt = ts;
+  lastHandledMusicPing = ts;
+  persist();
+  playPleasantThreeSecMusic();
+  alert('🎵 Сигнал отправлен: у клиентов на 3 секунды прозвучит мелодия!');
+}
+
+function checkMusicPing() {
+  const ping = Number(db.settings.musicPingAt || 0);
+  if (ping > 0 && ping !== lastHandledMusicPing) {
+    lastHandledMusicPing = ping;
+    if (!adminOn) {
+      playPleasantThreeSecMusic();
+      hapticPulse(120);
+    }
+  }
+}
+
+/* ЧАТ ОБЩЕНИЯ КЛИЕНТОВ, АНТИМАТ И ОСОБОЕ ИМЯ АДМИНА */
+function getSwearWordList() {
+  const raw = db.settings.chatRules?.swearWords || '';
+  return raw.split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function containsSwearWord(text) {
+  const words = getSwearWordList();
+  if (!words.length) return false;
+  const lower = String(text || '').toLowerCase();
+  return words.some(w => w.length >= 2 && lower.includes(w));
+}
+
+function sanitizeSwearWords(text) {
+  let out = String(text || '');
+  const words = getSwearWordList().sort((a, b) => b.length - a.length);
+  words.forEach(w => {
+    if (w.length >= 2) {
+      const re = new RegExp(escapeRegExp(w), 'gi');
+      out = out.replace(re, m => '*'.repeat(m.length));
+    }
+  });
+  return out;
+}
+
+function stripEmojis(text) {
+  return String(text || '').replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim();
+}
+
+function getCurrentClientRecord() {
+  if (!profile) return null;
+  return db.clients.find(c => c.id === profile.id || c.phone === profile.phone) || profile;
+}
+
+function paintChatPanel() {
+  const rules = db.settings.chatRules || {};
+  const rulesBits = [];
+  rulesBits.push(rules.chatEnabled !== false ? 'Чат открыт' : 'Чат закрыт админом');
+  rulesBits.push(rules.allowLinks ? 'Ссылки разрешены' : 'Ссылки запрещены');
+  rulesBits.push(rules.allowEmoji ? 'Эмодзи разрешены' : 'Эмодзи отключены');
+  rulesBits.push('Фильтр мата активен');
+  $('chatRulesSummary').textContent = rulesBits.join(' · ');
+
+  const cRec = getCurrentClientRecord();
+  let blockedReason = '';
+  let needsPersonalPass = false;
+
+  if (!adminOn) {
+    if (rules.chatEnabled === false) {
+      blockedReason = 'Администратор временно отключил общение в чате.';
+    } else if (!profile) {
+      blockedReason = 'Войдите или зарегистрируйтесь во вкладке «Мой профиль», чтобы писать в чат.';
+    } else if (cRec && cRec.chatBanned) {
+      blockedReason = 'Администратор запретил вам общение в чате.';
+    } else if (cRec && cRec.chatPassword && !chatUnlockedForClient) {
+      needsPersonalPass = true;
+    }
+  }
+
+  $('chatAccessNotice').innerHTML = blockedReason
+    ? `<div class="notice bad">${esc(blockedReason)}</div>`
+    : '';
+  $('chatAccessNotice').classList.toggle('hide', !blockedReason);
+
+  $('chatUnlockBox').classList.toggle('hide', !needsPersonalPass);
+  $('chatComposerWrap').classList.toggle('hide', Boolean(blockedReason) || needsPersonalPass);
+
+  const msgs = db.chatMessages || [];
+  $('chatMessagesBox').innerHTML = msgs.length ? msgs.map(m => {
+    const isAdminMsg = m.isAdmin === true;
+    return `<div class="chat-msg ${isAdminMsg ? 'admin-msg' : ''}">
+      <div class="row between" style="margin-bottom:4px">
+        ${isAdminMsg
+          ? `<span class="admin-author-badge">👑 АДМИНИСТРАТОР · ${esc(m.sender || 'Админ')}</span>`
+          : `<span class="client-author-name">👤 ${esc(m.sender || 'Клиент')}</span>`}
+        <span class="tiny muted">${esc(m.time || '')}</span>
+      </div>
+      <div style="font-size:14px;overflow-wrap:anywhere">${esc(m.text)}</div>
+    </div>`;
+  }).join('') : '<div class="empty">Сообщений пока нет. Напишите первым!</div>';
+}
+
+function unlockPersonalChat() {
+  const cRec = getCurrentClientRecord();
+  const entered = ($('chatPersonalPassInput').value || '').trim();
+  if (!cRec || !cRec.chatPassword) {
+    chatUnlockedForClient = true;
+    paintChatPanel();
+    return;
+  }
+  if (entered === String(cRec.chatPassword)) {
+    chatUnlockedForClient = true;
+    try { sessionStorage.setItem(CHAT_UNLOCK_KEY, '1'); } catch (e) {}
+    $('chatUnlockErr').classList.add('hide');
+    paintChatPanel();
+  } else {
+    $('chatUnlockErr').textContent = 'Неверный пароль доступа к чату для вашего профиля.';
+    $('chatUnlockErr').classList.remove('hide');
+  }
+}
+
+function sendChatMessage() {
+  const rules = db.settings.chatRules || {};
+  const cRec = getCurrentClientRecord();
+
+  if (!adminOn) {
+    if (rules.chatEnabled === false) {
+      alert('Чат отключён администратором.');
+      return;
+    }
+    if (!profile) {
+      alert('Сначала войдите в свой профиль.');
+      go('account');
+      return;
+    }
+    if (cRec && cRec.chatBanned) {
+      alert('Вам запрещено писать в чат администратором.');
+      return;
+    }
+    if (cRec && cRec.chatPassword && !chatUnlockedForClient) {
+      alert('Введите пароль доступа к чату.');
+      return;
+    }
+  }
+
+  let rawText = ($('chatInput').value || '').trim();
+  if (!rawText) return;
+
+  if (!adminOn) {
+    if (!rules.allowLinks && /(https?:\/\/|www\.|t\.me\/|wa\.me\/)/i.test(rawText)) {
+      alert('Отправка ссылок в чате запрещена администратором.');
+      return;
+    }
+    if (!rules.allowCaps) {
+      const letters = rawText.replace(/[^A-Za-zА-Яа-яЁё]/g, '');
+      if (letters.length >= 6 && letters === letters.toUpperCase()) {
+        rawText = rawText.toLowerCase();
+      }
+    }
+    if (!rules.allowEmoji) {
+      rawText = stripEmojis(rawText);
+      if (!rawText) {
+        alert('Эмодзи в чате запрещены администратором.');
+        return;
+      }
+    }
+    if (containsSwearWord(rawText)) {
+      if (rules.blockSwear) {
+        alert('Сообщение заблокировано: обнаружены запрещённые слова / мат.');
+        return;
+      } else {
+        rawText = sanitizeSwearWords(rawText);
+      }
+    }
+  }
+
+  const now = new Date();
+  db.chatMessages.push({
+    id: 'msg_' + now.getTime() + '_' + Math.random().toString(36).slice(2, 6),
+    sender: adminOn ? (db.settings.appTitle || 'Главный') : (profile?.name || 'Клиент'),
+    isAdmin: adminOn === true,
+    text: rawText,
+    time: now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'}) + ' · ' + now.toLocaleDateString('ru-RU')
+  });
+  if (db.chatMessages.length > 250) {
+    db.chatMessages = db.chatMessages.slice(-250);
+  }
+  $('chatInput').value = '';
+  persist();
+}
+
+function saveChatRulesFromAdmin() {
+  if (!adminOn) return;
+  db.settings.chatRules = {
+    chatEnabled: $('ruleChatEnabled').checked,
+    allowLinks: $('ruleAllowLinks').checked,
+    allowCaps: $('ruleAllowCaps').checked,
+    allowEmoji: $('ruleAllowEmoji').checked,
+    blockSwear: $('ruleBlockSwear').checked,
+    swearWords: $('ruleSwearWords').value
+  };
+  persist();
+  alert('Правила чата и фильтр слов сохранены!');
+}
+
+function clearAllChatMessages() {
+  if (!adminOn) return;
+  if (confirm('Удалить все сообщения из общего чата?')) {
+    db.chatMessages = [];
+    persist();
+  }
+}
+
+function toggleClientChatBan(clientId) {
+  if (!adminOn) return;
+  const c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  c.chatBanned = !c.chatBanned;
+  persist();
+}
+
+function setClientChatPassword(clientId) {
+  if (!adminOn) return;
+  const c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  const nextPass = prompt(`Пароль на общение в чате для «${c.name}» (оставьте пустым, чтобы убрать пароль):`, c.chatPassword || '');
+  if (nextPass === null) return;
+  c.chatPassword = nextPass.trim();
+  persist();
+  alert(c.chatPassword ? `Для «${c.name}» установлен пароль доступа к чату.` : `Пароль доступа к чату для «${c.name}» снят.`);
+}
+
+/* ЖАЛОБЫ КЛИЕНТОВ */
+function openComplaintDialog() {
+  $('complaintForm').reset();
+  if (profile) {
+    $('complaintSenderName').value = `${profile.name} (${profile.phone || ''})`;
+  }
+  $('complaintDialog').showModal();
+}
+
+$('complaintForm').onsubmit = e => {
+  e.preventDefault();
+  const reason = $('complaintReason').value;
+  const sender = ($('complaintSenderName').value || '').trim() || (profile ? profile.name : 'Анонимный клиент');
+  const text = ($('complaintText').value || '').trim();
+  if (!text) return;
+  const now = new Date();
+  db.complaints.unshift({
+    id: 'cmp_' + now.getTime(),
+    sender,
+    clientId: profile?.id || '',
+    reason,
+    text,
+    created: now.toLocaleString('ru-RU'),
+    resolved: false
+  });
+  $('complaintDialog').close();
+  persist();
+  alert('Ваша жалоба отправлена администратору.');
+};
+
+function markComplaintResolved(cmpId) {
+  if (!adminOn) return;
+  const c = db.complaints.find(x => x.id === cmpId);
+  if (c) {
+    c.resolved = !c.resolved;
+    persist();
+  }
+}
+
+function deleteComplaint(cmpId) {
+  if (!adminOn) return;
+  db.complaints = db.complaints.filter(x => x.id !== cmpId);
+  persist();
+}
+
+function clearResolvedComplaints() {
+  if (!adminOn) return;
+  db.complaints = db.complaints.filter(x => !x.resolved);
+  persist();
+}
+
+function paint() {
+  $('appTitleDisplay').textContent = db.settings.appTitle || 'Горный родник';
+  $('appSubtitleDisplay').textContent = db.settings.appSubtitle || '';
+  document.title = db.settings.appTitle || 'Горный родник';
+
+  /* Скрываем админские и HTML элементы от обычных клиентов */
+  $('adminTabBtn').classList.toggle('hide', !adminOn);
+  $('adminTopSettingsBtn').classList.toggle('hide', !adminOn);
+  $('themeToggleBtn').classList.toggle('hide', !adminOn);
+  $('topClientsDebtBtn').classList.toggle('hide', !adminOn);
+  $('topReportsBtn').classList.toggle('hide', !adminOn);
+  $('adminBottomBar').classList.toggle('hide', !adminOn);
+  $('guestTopSettingsBtn').classList.toggle('hide', !profile);
+  $('newProduct').classList.toggle('hide', !adminOn);
+  $('scanAttach').classList.toggle('hide', !adminOn);
+
+  paintPromo();
+
+  const cats = getCategories();
+  if (selectedCategory !== 'ALL' && !cats.includes(selectedCategory)) selectedCategory = 'ALL';
+  $('categoryTabs').innerHTML =
+    `<button type="button" class="cat-pill ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="setCategoryFilter('ALL')">Все разделы (${db.products.length})</button>` +
+    cats.map(c => {
+      let cnt = db.products.filter(p => (p.category || 'Разное') === c).length;
+      return `<button type="button" class="cat-pill ${selectedCategory === c ? 'active' : ''}" onclick="setCategoryFilter('${esc(c).replace(/'/g, "\\'")}')">${esc(c)} (${cnt})</button>`;
+    }).join('');
+
+  let q = $('search').value.toLowerCase().trim();
+  let sortMode = $('sortProducts').value;
+  let list = db.products.filter(p => {
+    let matchSearch = p.name.toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+    let matchCat = selectedCategory === 'ALL' || (p.category || 'Разное') === selectedCategory;
+    return matchSearch && matchCat;
+  });
+
+  if (sortMode === 'price_asc') list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+  if (sortMode === 'price_desc') list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+  if (sortMode === 'name_asc') list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+
+  $('count').textContent = `Показано ${list.length} из ${db.products.length} товаров`;
+
+  if (!list.length) {
+    $('catalog').innerHTML = '<div class="empty">Товары не найдены</div>';
+  } else if (sortMode !== 'default') {
+    $('catalog').innerHTML = list.map(p => renderProductRow(p)).join('');
+  } else {
+    let grouped = {};
+    list.forEach(p => {
+      let cat = (p.category || 'Разное').trim() || 'Разное';
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push(p);
+    });
+    $('catalog').innerHTML = Object.entries(grouped).map(([cat, items]) => `
+      <div class="cat-section-head">
+        <span>📂 ${esc(cat)}</span>
+        <span class="tiny muted">${items.length} поз.</span>
+      </div>
+      ${items.map(p => renderProductRow(p)).join('')}
+    `).join('');
+  }
+
+  let entries = Object.entries(cart).filter(([id, n]) => n > 0 && db.products.some(p => p.id === id && p.inStock !== false));
+  $('cartN').textContent = entries.reduce((s, [id, n]) => s + n, 0);
+  $('cartItems').innerHTML = entries.length ? entries.map(([id, n]) => {
+    let p = db.products.find(x => x.id === id);
+    return `<div class="product">
+      <div>
+        <div class="pname">${esc(p.name)}</div>
+        <div class="meta">${rub(p.price)} × ${n}</div>
+        <b>${rub(Number(p.price || 0) * n)}</b>
+      </div>
+      <div class="actions">
+        <button class="gray" onclick="qty('${id}',-1)">−</button>
+        <b>${n}</b>
+        <button class="alt" onclick="qty('${id}',1)">＋</button>
+        <button class="red" onclick="delCart('${id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">Корзина пуста</div>';
+  $('sum').textContent = rub(entries.reduce((s, [id, n]) => s + Number(db.products.find(p => p.id === id).price || 0) * n, 0));
+
+  if (profile) {
+    let fresh = db.clients.find(c => c.id === profile.id || c.phone === profile.phone);
+    if (fresh) profile = fresh;
+
+    $('guestAuthCard').classList.add('hide');
+    $('guestLoggedCard').classList.remove('hide');
+
+    $('loggedClientTitle').textContent = profile.name;
+    $('loggedClientMeta').textContent = `Район: ${profile.area} · Телефон: ${profile.phone}`;
+
+    let stHtml = '';
+    if (profile.status === 'blocked') {
+      stHtml = `<div class="notice bad"><b>Ваш аккаунт заблокирован администратором.</b> Оформление новых заказов недоступно.</div>`;
+    } else if (profile.status === 'paused') {
+      stHtml = `<div class="notice"><b>Ваш профиль временно приостановлен администратором.</b> Новые заказы временно недоступны.</div>`;
+    } else if (Number(profile.debt || 0) > 0) {
+      stHtml = `<div class="notice">Текущий остаток долга по вашему профилю: <b>${rub(profile.debt)}</b></div>`;
+    }
+    $('guestStatusBanner').innerHTML = stHtml;
+    $('guestStatusBanner').classList.toggle('hide', !stHtml);
+
+    let msgs = profile.messages || [];
+    if (msgs.length) {
+      $('guestMessagesCard').classList.remove('hide');
+      $('guestMessagesList').innerHTML = msgs.map(m => `
+        <div class="pm-card">
+          <div class="row between" style="margin-bottom:4px">
+            <b>Администратор</b>
+            <span class="tiny">${esc(m.time)}</span>
+          </div>
+          <div style="font-size:14px">${esc(m.text)}</div>
+        </div>
+      `).join('');
+    } else {
+      $('guestMessagesCard').classList.add('hide');
+    }
+  } else {
+    $('guestAuthCard').classList.remove('hide');
+    $('guestLoggedCard').classList.add('hide');
+    $('guestMessagesCard').classList.add('hide');
+  }
+
+  paintMyOrders();
+  paintChatPanel();
+  updateNotificationBadges();
+  applyClientBlinkClasses();
+
+  if (adminOn) paintAdmin();
+}
+
+function renderProductRow(p) {
+  const out = p.inStock === false;
+  const inCartQty = Number(cart[p.id] || 0);
+  const cartActionHtml = out
+    ? `<button disabled>Закончился</button>`
+    : (inCartQty > 0
+      ? `<div class="cart-step-group tactile-pop">
+           <button type="button" class="cart-step-btn gray" onclick="qty('${p.id}',-1)">−</button>
+           <span class="cart-step-num">${inCartQty}</span>
+           <button type="button" class="cart-step-btn alt" onclick="qty('${p.id}',1)">＋</button>
+         </div>`
+      : `<button type="button" class="add-cart-prod-btn" onclick="addCart('${p.id}', this)">В корзину</button>`);
+
+  return `<div class="product" style="${out ? 'opacity:.68' : ''}">
+    <div class="row" style="gap:11px;flex:1;min-width:170px;cursor:pointer" onclick="openProductDetail('${p.id}')">
+      <div class="prod-thumb">${renderThumbHtml(p.image)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="gap:6px">
+          <span class="pname">${esc(p.name)}</span>
+          ${out ? '<span class="pill-out">Нет в наличии / закончился</span>' : '<span class="pill-in">В наличии</span>'}
+        </div>
+        <div class="meta">${p.code ? 'Код: ' + esc(p.code) + ' · ' : ''}Раздел: ${esc(p.category || 'Разное')}</div>
+        ${p.desc ? `<div class="meta" style="margin-top:2px">${esc(p.desc)}</div>` : ''}
+        <div class="price" style="margin-top:4px">${p.price !== '' ? rub(p.price) : '<span class="muted">Цена не указана</span>'}</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="gray" onclick="openProductDetail('${p.id}')">Подробнее</button>
+      ${cartActionHtml}
+      ${adminOn ? `<button class="alt" onclick="editP('${p.id}')">Изменить</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function addCart(id, btnEl = null) {
+  let p = db.products.find(x => x.id === id);
+  if (!p || p.inStock === false) return;
+  hapticPulse(35);
+  if (btnEl) {
+    btnEl.classList.remove('tactile-pop');
+    void btnEl.offsetWidth;
+    btnEl.classList.add('tactile-pop');
+  }
+  cart[id] = (cart[id] || 0) + 1;
+  paint();
+}
+function qty(id, n) {
+  hapticPulse(22);
+  cart[id] = (cart[id] || 0) + n;
+  if (cart[id] <= 0) delete cart[id];
+  paint();
+}
+function delCart(id) {
+  hapticPulse(25);
+  delete cart[id];
+  paint();
+}
+$('search').oninput = paint;
+$('emptyCart').onclick = () => { hapticPulse(30); cart = {}; paint(); };
+
+/* ПОИСК ФОТО ДЛЯ ТОВАРА ЧЕРЕЗ ИНТЕРНЕТ */
+async function searchPhotoOnlineForProduct() {
+  const q = ($('pname').value || $('pcat').value || '').trim();
+  if (!q) {
+    alert('Сначала введите название товара.');
+    return;
+  }
+  $('photoSearchResults').innerHTML = `<span class="tiny muted">🌐 Ищем фото для «${esc(q)}»...</span>`;
+  const found = [];
+  try {
+    const r = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=6`);
+    if (r.ok) {
+      const d = await r.json();
+      (d.products || []).forEach(pr => {
+        const imgUrl = pr.image_front_small_url || pr.image_small_url || pr.image_url;
+        if (imgUrl && !found.includes(imgUrl)) found.push(imgUrl);
+      });
+    }
+  } catch (e) {}
+  try {
+    const r2 = await fetch(`https://api.wikimedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
+    if (r2.ok) {
+      const d2 = await r2.json();
+      const thumb = d2?.thumbnail?.source;
+      if (thumb && !found.includes(thumb)) found.push(thumb);
+    }
+  } catch (e) {}
+
+  if (!found.length) {
+    $('photoSearchResults').innerHTML = `<span class="tiny muted">Фото не найдено автоматически. Вставьте прямую ссылку https://... в поле выше.</span>`;
+    return;
+  }
+  $('photoSearchResults').innerHTML = found.slice(0, 5).map(url => `
+    <button type="button" class="gray" style="padding:4px;border-radius:10px;display:inline-flex;align-items:center;gap:6px" onclick="$('pimg').value='${esc(url).replace(/'/g, "\\'")}';alert('Ссылка на фото подставлена!')">
+      <img src="${esc(url)}" alt="" style="width:42px;height:42px;object-fit:cover;border-radius:7px">
+      <span class="tiny">Выбрать</span>
+    </button>
+  `).join('');
+}
+
+/* РЕДАКТИРОВАНИЕ ТОВАРА — СТРОГО ТОЛЬКО ДЛЯ АДМИНА */
+function editor(p, prefill = null) {
+  if (!adminOn) {
+    alert('Редактировать, добавлять или изменять товары может только администратор.');
+    return;
+  }
+  $('productForm').reset();
+  $('photoSearchResults').innerHTML = '';
+  $('catSuggestions').innerHTML = getCategories().map(c => `<option value="${esc(c)}">`).join('');
+  $('pid').value = p?.id || '';
+  $('pname').value = prefill?.name || p?.name || '';
+  $('pcat').value = prefill?.category || p?.category || (selectedCategory !== 'ALL' ? selectedCategory : 'Вода');
+  $('pprice').value = p?.price ?? '';
+  $('pcode').value = prefill?.code || p?.code || '';
+  $('pdesc').value = prefill?.desc || p?.desc || '';
+  $('pimg').value = prefill?.image || p?.image || '🥤';
+  $('pinstock').checked = p ? (p.inStock !== false) : true;
+  $('dlgTitle').textContent = p ? 'Изменить товар' : 'Новый товар';
+  $('deleteP').classList.toggle('hide', !p);
+  $('productDialog').showModal();
+}
+function editP(id) { editor(db.products.find(p => p.id === id)); }
+$('newProduct').onclick = () => editor();
+$('adminAdd').onclick = () => editor();
+$('dlgClose').onclick = () => $('productDialog').close();
+
+$('productForm').onsubmit = e => {
+  e.preventDefault();
+  if (!adminOn) return;
+  let id = $('pid').value;
+  let name = $('pname').value.trim();
+  let category = $('pcat').value.trim() || 'Разное';
+  let price = $('pprice').value;
+  let code = $('pcode').value.trim();
+  let desc = $('pdesc').value.trim();
+  let image = $('pimg').value.trim() || '🥤';
+  let inStock = $('pinstock').checked;
+  if (code && db.products.some(p => p.code === code && p.id !== id)) {
+    alert('Этот штрихкод уже используется другим товаром.');
+    return;
+  }
+  if (id) {
+    Object.assign(db.products.find(p => p.id === id), {name, category, price, code, desc, image, inStock});
+  } else {
+    db.products.push({id: 't' + Date.now(), name, category, price, code, desc, image, inStock});
+  }
+  $('productDialog').close();
+  persist();
+};
+
+$('deleteP').onclick = () => {
+  if (!adminOn) return;
+  let id = $('pid').value;
+  if (confirm('Удалить этот товар из каталога?')) {
+    db.products = db.products.filter(p => p.id !== id);
+    delete cart[id];
+    $('productDialog').close();
+    persist();
+  }
+};
+
+/* РЕГИСТРАЦИЯ И ВХОД ГОСТЯ */
+$('saveProfile').onclick = () => {
+  hapticPulse(25);
+  let name = $('clientName').value.trim();
+  let area = $('clientArea').value.trim();
+  let phone = $('clientPhone').value.trim();
+  let password = $('clientPass').value.trim();
+
+  if (!name || !area || !phone || !password) {
+    $('profileMsg').className = 'tiny bad';
+    $('profileMsg').style.padding = '8px';
+    $('profileMsg').style.borderRadius = '8px';
+    $('profileMsg').textContent = 'Заполните имя, район, телефон и пароль.';
+    return;
+  }
+
+  let existing = db.clients.find(c => c.phone === phone || c.name.toLowerCase() === name.toLowerCase());
+  if (existing) {
+    if (existing.password && existing.password !== password) {
+      $('profileMsg').className = 'tiny bad';
+      $('profileMsg').style.padding = '8px';
+      $('profileMsg').style.borderRadius = '8px';
+      $('profileMsg').textContent = 'Неверный пароль для этого профиля. Обратитесь к администратору для сброса.';
+      return;
+    }
+    if (existing.status === 'blocked') {
+      $('profileMsg').className = 'tiny bad';
+      $('profileMsg').style.padding = '8px';
+      $('profileMsg').style.borderRadius = '8px';
+      $('profileMsg').textContent = 'Этот профиль заблокирован администратором.';
+      return;
+    }
+    existing.name = name;
+    existing.area = area;
+    existing.phone = phone;
+    existing.password = password;
+    if (!existing.registeredAt) existing.registeredAt = new Date().toLocaleString('ru-RU');
+    if (!existing.registeredISO) existing.registeredISO = new Date().toISOString();
+    profile = existing;
+  } else {
+    const now = new Date();
+    profile = {
+      id: 'c' + Date.now(),
+      name,
+      area,
+      phone,
+      password,
+      debt: 0,
+      status: 'active',
+      chatBanned: false,
+      chatPassword: '',
+      registeredAt: now.toLocaleString('ru-RU'),
+      registeredISO: now.toISOString(),
+      messages: []
+    };
+    db.clients.push(profile);
+  }
+
+  savePhoneState();
+  $('profileMsg').textContent = '';
+  persist();
+};
+
+function openGuestSettings() {
+  if (!profile) return;
+  $('gsName').value = profile.name || '';
+  $('gsArea').value = profile.area || '';
+  $('gsPhone').value = profile.phone || '';
+  $('gsPass').value = profile.password || '';
+  $('guestSettingsDialog').showModal();
+}
+
+$('guestSettingsForm').onsubmit = e => {
+  e.preventDefault();
+  if (!profile) return;
+  let name = $('gsName').value.trim();
+  let area = $('gsArea').value.trim();
+  let phone = $('gsPhone').value.trim();
+  let password = $('gsPass').value.trim();
+  if (!name || !area || !phone || !password) return;
+
+  let clientRec = db.clients.find(c => c.id === profile.id || c.phone === profile.phone);
+  if (clientRec) {
+    clientRec.name = name;
+    clientRec.area = area;
+    clientRec.phone = phone;
+    clientRec.password = password;
+    profile = clientRec;
+  } else {
+    profile.name = name;
+    profile.area = area;
+    profile.phone = phone;
+    profile.password = password;
+  }
+  savePhoneState();
+  $('guestSettingsDialog').close();
+  persist();
+  alert('Данные профиля обновлены!');
+};
+
+function logoutGuest() {
+  profile = null;
+  chatUnlockedForClient = false;
+  try { sessionStorage.removeItem(CHAT_UNLOCK_KEY); } catch (e) {}
+  savePhoneState();
+  $('clientName').value = '';
+  $('clientArea').value = '';
+  $('clientPhone').value = '';
+  $('clientPass').value = '';
+  $('profileMsg').textContent = '';
+  paint();
+}
+
+function clearMyMessages() {
+  if (!profile) return;
+  let clientRec = db.clients.find(c => c.id === profile.id || c.phone === profile.phone);
+  if (clientRec) {
+    clientRec.messages = [];
+    profile = clientRec;
+    persist();
+  }
+}
+
+/* ОФОРМЛЕНИЕ ЗАКАЗА ГОСТЕМ */
+$('checkout').onclick = () => {
+  hapticPulse(40);
+  if (!profile) {
+    alert('Сначала зарегистрируйтесь или войдите во вкладке «Мой профиль».');
+    go('account');
+    return;
+  }
+  let clientRecord = db.clients.find(c => c.id === profile.id || c.phone === profile.phone);
+  if (clientRecord) {
+    if (clientRecord.status === 'blocked') {
+      alert('Ваш аккаунт заблокирован администратором. Заказ невозможен.');
+      return;
+    }
+    if (clientRecord.status === 'paused') {
+      alert('Ваш аккаунт временно приостановлен администратором. Заказ временно недоступен.');
+      return;
+    }
+  }
+
+  let items = Object.entries(cart)
+    .filter(([id, n]) => n > 0 && db.products.some(p => p.id === id && p.inStock !== false))
+    .map(([id, n]) => {
+      let p = db.products.find(x => x.id === id);
+      return {
+        id,
+        name: p.name,
+        category: p.category || 'Разное',
+        price: Number(p.price || 0),
+        qty: n,
+        available: true
+      };
+    });
+
+  if (!items.length) {
+    alert('Корзина пуста или выбранные товары закончились.');
+    return;
+  }
+
+  const now = new Date();
+  let order = {
+    id: 'Заказ-' + now.getTime().toString().slice(-6),
+    clientId: profile.id,
+    client: {
+      id: profile.id,
+      name: profile.name,
+      area: profile.area,
+      phone: profile.phone
+    },
+    items,
+    total: items.reduce((s, x) => s + x.price * x.qty, 0),
+    status: 'Новый',
+    created: now.toLocaleString('ru-RU'),
+    createdISO: now.toISOString(),
+    readyTime: '',
+    isDebt: false,
+    note1: '',
+    note2: '',
+    seenByAdmin: false,
+    readySeenByClient: false
+  };
+
+  db.orders.unshift(order);
+  cart = {};
+  persist();
+  alert('Заказ отправлен администратору! Статус готовности появится в вашем личном профиле.');
+  go('account');
+};
+
+function paintMyOrders() {
+  if (!profile) {
+    $('myOrders').innerHTML = '<div class="muted">Войдите в свой профиль, чтобы видеть свои заказы и уведомления о готовности.</div>';
+    return;
+  }
+  let mine = db.orders.filter(o => o.clientId === profile.id || o.client.phone === profile.phone);
+
+  if (!mine.length) {
+    $('myOrders').innerHTML = '<div class="empty">У вас пока нет заказов.</div>';
+    return;
+  }
+
+  $('myOrders').innerHTML = mine.map(o => {
+    let stClass = o.status === 'Готов' ? 'ready' : (o.status === 'Принят' ? 'accept' : (o.status === 'Отклонён' ? 'reject' : 'new'));
+    let readyBanner = o.status === 'Готов'
+      ? `<div class="notice ok" style="margin:8px 0;font-weight:700">✅ Ваш заказ готов и ждёт вас! ${o.readyTime ? 'Время готовности: ' + esc(o.readyTime) : ''}</div>`
+      : (o.status === 'Принят' ? `<div class="notice" style="margin:8px 0">🕒 Заказ принят администратором в сборку.</div>` : '');
+
+    let itemsHtml = o.items.map(i => {
+      if (i.available === false) {
+        return `<div style="color:#b91c1c;text-decoration:line-through;font-size:13px">✕ ${esc(i.name)} × ${i.qty} — <b>нет в наличии / закончился</b></div>`;
+      }
+      return `<div style="font-size:13px">✓ ${esc(i.name)} × ${i.qty} (${rub(i.price)}/шт.) — <b>${rub(i.price * i.qty)}</b></div>`;
+    }).join('');
+
+    return `<div class="card" style="margin-bottom:10px;border-color:${o.status === 'Готов' ? '#22c55e' : 'var(--line)'}">
+      <div class="row between">
+        <b>${esc(o.id)}</b>
+        <span class="status ${stClass}">${esc(o.status)}</span>
+      </div>
+      <div class="meta" style="margin:4px 0">${esc(o.created)}</div>
+      ${readyBanner}
+      <div style="margin:8px 0">${itemsHtml}</div>
+      <div class="row between" style="border-top:1px solid var(--line);padding-top:8px">
+        <b>Итого: ${rub(o.total)}</b>
+        ${o.isDebt ? '<span class="pill-out">Оформлено в долг</span>' : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('adminEnter').onclick = () => {
+  if ($('adminPass').value === db.settings.adminPassword || $('adminPass').value === '555') {
+    setAdminSessionPersistent(true);
+    $('adminLogin').classList.add('hide');
+    $('adminArea').classList.remove('hide');
+    $('adminMsg').classList.add('hide');
+    markAdminOrdersSeen();
+    persist();
+  } else {
+    $('adminMsg').textContent = 'Неверный пароль администратора';
+    $('adminMsg').classList.remove('hide');
+  }
+};
+$('adminPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('adminEnter').click(); });
+
+$('adminExit').onclick = () => {
+  setAdminSessionPersistent(false);
+  $('adminLogin').classList.remove('hide');
+  $('adminArea').classList.add('hide');
+  $('adminPass').value = '';
+  go('account');
+  paint();
+};
+
+function setClientBlinkTarget(targetVal) {
+  if (!adminOn) return;
+  db.settings.blinkTarget = targetVal;
+  persist();
+  if (targetVal) {
+    alert('🔴 Выбранная кнопка теперь моргает красным цветом у клиентов!');
+  } else {
+    alert('⏹ Моргание кнопок у клиентов выключено.');
+  }
+}
+
+/* ОТКРЫТИЕ РАЗДЕЛОВ ИЗ КНОПОК НАВЕРХУ */
+function openTopSectionModal(kind) {
+  if (!adminOn) {
+    go('admin');
+    $('adminLogin').classList.remove('hide');
+    $('adminPass').focus();
+    alert('Введите пароль администратора (555), чтобы открыть этот раздел.');
+    return;
+  }
+  if (kind === 'clients') {
+    $('topSectionTitle').textContent = '💳 Клиенты и контроль долгов';
+    $('topSectionBody').innerHTML = $('allClients').innerHTML;
+    $('topSectionDialog').showModal();
+  } else if (kind === 'reports') {
+    $('topSectionTitle').textContent = '📊 Отчёт по продажам, долгам и выручке';
+    $('topSectionBody').innerHTML = `
+      <div class="statgrid" style="margin-bottom:12px">
+        <div class="stat"><span class="tiny muted">Продано единиц</span><b>${$('repQty').textContent}</b></div>
+        <div class="stat"><span class="tiny muted">Заказов</span><b>${$('repOrdersCount').textContent}</b></div>
+        <div class="stat"><span class="tiny muted">Сумма продаж</span><b style="color:var(--green)">${$('repMoney').textContent}</b></div>
+      </div>
+      <div class="table-wrap"><table>${$('repTableBody').parentElement.innerHTML}</table></div>
+    `;
+    $('topSectionDialog').showModal();
+  }
+}
+
+/* ПОЛНАЯ ИНФОРМАЦИЯ О ЗАРЕГИСТРИРОВАННЫХ КЛИЕНТАХ */
+function openClientsRegistryModal() {
+  if (!adminOn) return;
+  renderClientsRegistryModal();
+  $('clientsRegistryDialog').showModal();
+}
+
+function renderClientsRegistryModal() {
+  const q = ($('registrySearch')?.value || '').toLowerCase().trim();
+  const totalCount = db.clients.length;
+  const activeCount = db.clients.filter(c => c.status !== 'blocked').length;
+  const debtorsCount = db.clients.filter(c => Number(c.debt || 0) > 0).length;
+  const totalDebt = db.clients.reduce((s, c) => s + Number(c.debt || 0), 0);
+
+  $('clientsRegistrySummary').textContent =
+    `Всего зарегистрировано: ${totalCount} чел. · Активных: ${activeCount} · С долгом: ${debtorsCount} · Сумма долгов: ${rub(totalDebt)}`;
+
+  const list = db.clients.filter(c => {
+    if (!q) return true;
+    return (c.name || '').toLowerCase().includes(q)
+      || (c.phone || '').toLowerCase().includes(q)
+      || (c.area || '').toLowerCase().includes(q)
+      || (c.registeredAt || '').toLowerCase().includes(q);
+  });
+
+  $('clientsRegistryList').innerHTML = list.length ? list.map((c, idx) => {
+    const clientOrders = db.orders.filter(o => o.clientId === c.id || o.client.phone === c.phone);
+    const clientSpent = clientOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+    return `<div class="card" style="margin-bottom:10px;padding:12px">
+      <div class="row between">
+        <div>
+          <b style="font-size:15px">#${idx + 1} · ${esc(c.name)}</b>
+          <span class="pill-cat" style="margin-left:6px">${esc(c.area || 'Без района')}</span>
+        </div>
+        <span class="pill-debt" style="background:${Number(c.debt || 0) > 0 ? '#dc2626' : '#0284c7'};color:#fff">
+          Долг: ${rub(c.debt || 0)}
+        </span>
+      </div>
+      <div class="meta" style="margin-top:6px">
+        📞 Телефон: <b>${esc(c.phone || '—')}</b> · 🔑 Пароль: <b>${esc(c.password || '—')}</b>
+      </div>
+      <div class="meta" style="margin-top:4px">
+        📅 Дата регистрации: <b>${esc(c.registeredAt || 'Не указана')}</b> · 🛒 Заказов: <b>${clientOrders.length}</b> · 💰 Сумма заказов: <b>${rub(clientSpent)}</b>
+      </div>
+      <div class="actions" style="margin-top:8px;justify-content:flex-start">
+        <button type="button" class="c-link msg" onclick="sendMessageToClientProfile('${c.id}')">✉ Написать в профиль</button>
+        <button type="button" class="amber" style="padding:5px 9px;font-size:12px" onclick="editClientDebt('${c.id}')">Изменить долг</button>
+        <button type="button" class="gray" style="padding:5px 9px;font-size:12px" onclick="toggleBlockClient('${c.id}');renderClientsRegistryModal()">${c.status === 'blocked' ? 'Разблокировать' : 'Заблокировать'}</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">Клиенты не найдены</div>';
+}
+
+function getClientByOrder(o) {
+  return db.clients.find(c => c.id === o.clientId || c.phone === o.client.phone);
+}
+
+function sendMessageToClientProfile(clientId, fromModal = false) {
+  let c = db.clients.find(x => x.id === clientId);
+  if (!c) {
+    alert('Клиент не найден в базе.');
+    return;
+  }
+  let txt = prompt(`Отправить сообщение на профиль клиента «${c.name}»:`);
+  if (!txt || !txt.trim()) return;
+  if (!Array.isArray(c.messages)) c.messages = [];
+  c.messages.unshift({
+    id: 'm' + Date.now(),
+    text: txt.trim(),
+    time: new Date().toLocaleString('ru-RU'),
+    read: false
+  });
+  persist();
+  if (fromModal) renderClientInvoicesModal();
+  if ($('clientsRegistryDialog').open) renderClientsRegistryModal();
+  alert(`Сообщение отправлено в профиль клиента «${c.name}»!`);
+}
+
+function getClientKeyFromOrder(o) {
+  let c = getClientByOrder(o);
+  return c ? c.id : (o.clientId || o.client.phone || o.client.name);
+}
+
+function buildClientOrderBundles(ordersList) {
+  const map = new Map();
+  ordersList.forEach(o => {
+    const key = getClientKeyFromOrder(o);
+    if (!map.has(key)) {
+      const clientObj = getClientByOrder(o);
+      map.set(key, {
+        key,
+        clientObj,
+        name: clientObj?.name || o.client.name || 'Клиент',
+        area: clientObj?.area || o.client.area || 'Без района',
+        phone: clientObj?.phone || o.client.phone || '',
+        debt: clientObj ? Number(clientObj.debt || 0) : 0,
+        orders: []
+      });
+    }
+    map.get(key).orders.push(o);
+  });
+
+  const bundles = Array.from(map.values());
+  bundles.forEach(b => {
+    b.orders.sort((a, b2) => (b2.createdISO || '').localeCompare(a.createdISO || ''));
+    b.unseenCount = b.orders.filter(x => !x.seenByAdmin).length;
+    b.latestOrder = b.orders[0];
+  });
+
+  bundles.sort((a, b) => {
+    if (b.debt !== a.debt) return b.debt - a.debt;
+    if (b.unseenCount !== a.unseenCount) return b.unseenCount - a.unseenCount;
+    return (b.latestOrder?.createdISO || '').localeCompare(a.latestOrder?.createdISO || '');
+  });
+  return bundles;
+}
+
+function paintAdmin() {
+  if (!adminOn) return;
+  const maxDebt = getMaxDebt();
+  const totalDebt = db.clients.reduce((s, c) => s + Number(c.debt || 0), 0);
+
+  $('statProducts').textContent = db.products.length;
+  $('statClients').textContent = db.clients.length;
+  $('statDebt').textContent = rub(totalDebt);
+
+  /* Правила чата и список клиентов с правами/паролем на общение */
+  const rules = db.settings.chatRules || {};
+  $('ruleChatEnabled').checked = rules.chatEnabled !== false;
+  $('ruleAllowLinks').checked = rules.allowLinks === true;
+  $('ruleAllowCaps').checked = rules.allowCaps !== false;
+  $('ruleAllowEmoji').checked = rules.allowEmoji !== false;
+  $('ruleBlockSwear').checked = rules.blockSwear === true;
+  $('ruleSwearWords').value = rules.swearWords || '';
+
+  $('adminChatClientsControl').innerHTML = db.clients.length ? db.clients.map(c => `
+    <div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);gap:8px">
+      <div>
+        <b>${esc(c.name)}</b> <span class="tiny muted">(${esc(c.phone || '—')})</span>
+        ${c.chatBanned ? '<span class="pill-out" style="margin-left:6px">Общение запрещено</span>' : '<span class="pill-in" style="margin-left:6px">Общение разрешено</span>'}
+        ${c.chatPassword ? `<span class="pill-cat" style="margin-left:6px">🔑 Пароль: ${esc(c.chatPassword)}</span>` : '<span class="tiny muted" style="margin-left:6px">Без пароля</span>'}
+      </div>
+      <div class="actions">
+        <button type="button" class="${c.chatBanned ? 'green' : 'red'}" style="padding:5px 9px;font-size:12px" onclick="toggleClientChatBan('${c.id}')">
+          ${c.chatBanned ? 'Разрешить общение' : 'Запретить общение'}
+        </button>
+        <button type="button" class="amber" style="padding:5px 9px;font-size:12px" onclick="setClientChatPassword('${c.id}')">
+          🔑 Пароль чата
+        </button>
+      </div>
+    </div>
+  `).join('') : '<div class="tiny muted">Клиентов пока нет</div>';
+
+  /* Жалобы клиентов */
+  const comps = db.complaints || [];
+  const unresolvedCount = comps.filter(x => !x.resolved).length;
+  $('complaintsCountBadge').textContent = unresolvedCount;
+  $('adminComplaintsList').innerHTML = comps.length ? comps.map(cmp => `
+    <div class="card" style="margin-bottom:8px;padding:11px;border-color:${cmp.resolved ? 'var(--line)' : '#ef4444'}">
+      <div class="row between">
+        <div>
+          <b>🚨 ${esc(cmp.reason)}</b>
+          <span class="tiny muted" style="margin-left:6px">от: <b>${esc(cmp.sender)}</b> · ${esc(cmp.created)}</span>
+        </div>
+        <span class="status ${cmp.resolved ? 'ready' : 'reject'}">${cmp.resolved ? 'Проверено' : 'Новая жалоба'}</span>
+      </div>
+      <div style="margin-top:6px;font-size:14px">${esc(cmp.text)}</div>
+      <div class="actions" style="margin-top:8px;justify-content:flex-start">
+        <button type="button" class="green" style="padding:5px 9px;font-size:12px" onclick="markComplaintResolved('${cmp.id}')">${cmp.resolved ? 'Вернуть в новые' : 'Отметить проверенной'}</button>
+        <button type="button" class="red" style="padding:5px 9px;font-size:12px" onclick="deleteComplaint('${cmp.id}')">Удалить</button>
+      </div>
+    </div>
+  `).join('') : '<div class="tiny muted">Жалоб пока нет</div>';
+
+  const curBlink = db.settings.blinkTarget || '';
+  $('blinkButtonSelect').value = curBlink || 'shop_tab';
+  $('blinkActiveInfo').textContent = curBlink
+    ? `Сейчас у клиентов моргает красным: ${curBlink}`
+    : 'Сейчас ни одна кнопка у клиентов не моргает.';
+
+  const filterQ = ($('orderFilter').value || '').toLowerCase().trim();
+  const groupMode = $('orderGroupMode').value;
+
+  let filteredOrders = db.orders.filter(o => {
+    if (!filterQ) return true;
+    return (o.client.name || '').toLowerCase().includes(filterQ) ||
+           (o.client.area || '').toLowerCase().includes(filterQ) ||
+           (o.id || '').toLowerCase().includes(filterQ);
+  });
+
+  const bundles = buildClientOrderBundles(filteredOrders);
+
+  if (!bundles.length) {
+    $('allOrders').innerHTML = '<div class="empty">Заказов не найдено</div>';
+  } else if (groupMode === 'debt') {
+    $('allOrders').innerHTML = bundles.map(b => renderSingleClientOrderCard(b, maxDebt)).join('');
+  } else {
+    let groups = {};
+    bundles.forEach(b => {
+      let key = groupMode === 'district' ? (b.area || 'Без района') : (b.name || 'Без имени');
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(b);
+    });
+    let sortedKeys = Object.keys(groups).sort((k1, k2) => {
+      let m1 = Math.max(...groups[k1].map(x => x.debt));
+      let m2 = Math.max(...groups[k2].map(x => x.debt));
+      return m2 - m1;
+    });
+    $('allOrders').innerHTML = sortedKeys.map(key => `
+      <div class="district-group">
+        <div class="district-title">
+          <span>📍 ${esc(key)}</span>
+          <span class="tiny muted">${groups[key].length} клиент(ов)</span>
+        </div>
+        ${groups[key].map(b => renderSingleClientOrderCard(b, maxDebt)).join('')}
+      </div>
+    `).join('');
+  }
+
+  let sortedClients = [...db.clients].sort((a, b) => Number(b.debt || 0) - Number(a.debt || 0));
+  $('allClients').innerHTML = sortedClients.length ? sortedClients.map(c => {
+    let st = getClientDebtStyle(c.debt, maxDebt);
+    let statusLabel = c.status === 'blocked' ? '🚫 Заблокирован' : (c.status === 'paused' ? '⏸ Приостановлен' : '✅ Активен');
+    let telClean = cleanPhoneForTel(c.phone);
+    let waClean = cleanPhoneForWa(c.phone);
+    return `<div class="client" style="background:${st.bg};border:1.5px solid ${st.border};border-radius:13px;padding:12px;margin-bottom:9px;color:#111827">
+      <div style="flex:1;min-width:210px">
+        <div class="row" style="gap:8px">
+          <b style="font-size:16px;color:#111827">${esc(c.name)}</b>
+          <span class="pill-debt" style="background:${st.badgeBg};color:${st.badgeText}">${st.label}</span>
+          <span class="status">${statusLabel}</span>
+        </div>
+        <div class="meta" style="margin-top:5px;color:#334155">Район: <b>${esc(c.area)}</b> · Регистрация: <b>${esc(c.registeredAt || '—')}</b></div>
+        <div class="contact-links" style="margin-top:6px">
+          ${telClean ? `<a class="c-link phone" href="tel:${esc(telClean)}">📞 ${esc(c.phone)}</a>` : ''}
+          ${waClean ? `<a class="c-link wa" href="https://wa.me/${esc(waClean)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}
+          <button type="button" class="c-link msg" onclick="sendMessageToClientProfile('${c.id}')">✉ В профиль</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="amber" onclick="editClientDebt('${c.id}')">Изменить долг</button>
+        ${Number(c.debt || 0) > 0 ? `<button class="green" onclick="clearClientDebt('${c.id}')">Вернул долг полностью</button>` : ''}
+        <button class="gray" onclick="togglePauseClient('${c.id}')">${c.status === 'paused' ? 'Возобновить' : 'Пауза'}</button>
+        <button class="red" onclick="toggleBlockClient('${c.id}')">${c.status === 'blocked' ? 'Разблокировать' : 'Блок'}</button>
+        <button class="red" onclick="deleteClient('${c.id}')">Удалить</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">Зарегистрированных клиентов пока нет</div>';
+
+  let pq = ($('adminProdSearch').value || '').toLowerCase().trim();
+  let adminProds = db.products.filter(p =>
+    p.name.toLowerCase().includes(pq) ||
+    (p.code || '').toLowerCase().includes(pq) ||
+    (p.category || '').toLowerCase().includes(pq)
+  );
+  $('adminProducts').innerHTML = adminProds.map(p => `
+    <div class="product">
+      <div>
+        <div class="row" style="gap:6px">
+          <b>${esc(p.name)}</b>
+          <span class="pill-cat">${esc(p.category || 'Разное')}</span>
+          ${p.inStock === false ? '<span class="pill-out">Закончился</span>' : '<span class="pill-in">В наличии</span>'}
+        </div>
+        <div class="meta">${p.code ? 'Код: ' + esc(p.code) : 'Без кода'} · ${p.price !== '' ? rub(p.price) : 'Цена не указана'}</div>
+      </div>
+      <div class="actions">
+        <button class="gray" onclick="toggleStock('${p.id}')">${p.inStock === false ? 'Вернуть в наличие' : 'Нет в наличии'}</button>
+        <button class="alt" onclick="editP('${p.id}')">Изменить</button>
+      </div>
+    </div>
+  `).join('');
+
+  paintReports();
+}
+
+function renderSingleClientOrderCard(bundle, maxDebt) {
+  let st = getClientDebtStyle(bundle.debt, maxDebt);
+  let latest = bundle.latestOrder;
+  let stClass = latest.status === 'Готов' ? 'ready' : (latest.status === 'Принят' ? 'accept' : (latest.status === 'Отклонён' ? 'reject' : 'new'));
+  let badgeHtml = '';
+  if (bundle.unseenCount > 0) {
+    badgeHtml += `<span class="new-orders-banner">🔔 Новых накладных: ${bundle.unseenCount}</span>`;
+  }
+  if (bundle.orders.length > 1) {
+    badgeHtml += `<span class="all-orders-tag">📋 Всего накладных: ${bundle.orders.length}</span>`;
+  }
+  return `<div style="margin-bottom:10px">
+    ${badgeHtml ? `<div class="row" style="gap:4px;margin-bottom:-2px">${badgeHtml}</div>` : ''}
+    <button class="order-card-btn" style="border:2px solid ${st.border};border-left:6px solid ${st.border};background:${st.bg};color:#111827" onclick="openClientInvoices('${esc(bundle.key).replace(/'/g, "\\'")}')">
+      <div style="min-width:0;flex:1">
+        <div class="row" style="gap:7px">
+          <b style="font-size:15px">${esc(bundle.name)}</b>
+          <span class="meta">(${esc(bundle.area)})</span>
+          <span class="status ${stClass}">${esc(latest.status)}</span>
+          <span class="pill-debt" style="background:${st.badgeBg};color:${st.badgeText}">${st.label}</span>
+        </div>
+        <div class="meta" style="margin-top:4px">${esc(latest.id)} · ${esc(latest.created)} · Товаров: ${latest.items.length}</div>
+        ${latest.readyTime ? `<div class="tiny" style="color:#15803d;font-weight:700;margin-top:2px">🕒 Готов в: ${esc(latest.readyTime)}</div>` : ''}
+      </div>
+      <div style="text-align:right">
+        <div class="price" style="font-size:16px">${rub(latest.total)}</div>
+        <span class="tiny" style="color:var(--forest);font-weight:700">Все накладные (${bundle.orders.length}) →</span>
+      </div>
+    </button>
+  </div>`;
+}
+
+function openClientInvoices(clientKey, selectOrderId = null) {
+  currentOpenClientKey = clientKey;
+  const list = db.orders
+    .filter(o => getClientKeyFromOrder(o) === clientKey)
+    .sort((a, b) => (b.createdISO || '').localeCompare(a.createdISO || ''));
+  if (!list.length) return;
+  currentOpenOrderId = selectOrderId || list[0].id;
+  let changed = false;
+  list.forEach(o => {
+    if (!o.seenByAdmin) { o.seenByAdmin = true; changed = true; }
+  });
+  if (changed) {
+    savePhoneState();
+    updateNotificationBadges();
+    paintAdmin();
+  }
+  renderClientInvoicesModal();
+  $('orderDialog').showModal();
+}
+
+function selectInvoiceTab(orderId) {
+  currentOpenOrderId = orderId;
+  renderClientInvoicesModal();
+}
+
+function renderClientInvoicesModal() {
+  const list = db.orders
+    .filter(o => getClientKeyFromOrder(o) === currentOpenClientKey)
+    .sort((a, b) => (b.createdISO || '').localeCompare(a.createdISO || ''));
+  if (!list.length) {
+    $('orderDialog').close();
+    return;
+  }
+  let o = list.find(x => x.id === currentOpenOrderId) || list[0];
+  currentOpenOrderId = o.id;
+  let client = getClientByOrder(o);
+  let currentDebt = client ? Number(client.debt || 0) : 0;
+  let st = getClientDebtStyle(currentDebt, getMaxDebt());
+
+  let telClean = cleanPhoneForTel(o.client.phone);
+  let waClean = cleanPhoneForWa(o.client.phone);
+
+  let switcherHtml = list.length > 1 ? `
+    <div class="inv-switcher">
+      ${list.map((ord, idx) => `
+        <button type="button" class="inv-tab-btn ${ord.id === o.id ? 'active' : ''}" onclick="selectInvoiceTab('${ord.id}')">
+          #${list.length - idx} · ${esc(ord.id)} (${rub(ord.total)}) · ${esc(ord.status)}
+        </button>
+      `).join('')}
+    </div>
+  ` : '';
+
+  let itemsHtml = o.items.map((item, idx) => {
+    let checked = item.available !== false;
+    return `<div class="inv-item ${checked ? '' : 'missing'}">
+      <label class="row" style="flex:1;min-width:170px;cursor:pointer;gap:10px;align-items:center">
+        <input type="checkbox" class="inv-check" ${checked ? 'checked' : ''} onchange="toggleInvoiceItem('${o.id}', ${idx}, this.checked)">
+        <div>
+          <div class="inv-name" style="font-weight:700">${esc(item.name)}</div>
+          <div class="meta">${item.qty} шт. ${checked ? '' : '· <b style="color:#b91c1c">Нет в наличии</b>'}</div>
+        </div>
+      </label>
+      <div class="row" style="gap:6px;align-items:center">
+        <div title="Изменить цену за 1 шт. прямо в накладной">
+          <span class="tiny muted">Цена:</span>
+          <input type="number" step="0.01" min="0" class="inv-price-input" value="${Number(item.price || 0)}" onchange="changeInvoiceItemPrice('${o.id}', ${idx}, this.value)">
+        </div>
+        <b style="min-width:74px;text-align:right">${checked ? rub(item.price * item.qty) : '0.00 ₽'}</b>
+        <button type="button" class="gray" style="padding:5px 8px;font-size:12px" title="Изменить количество" onclick="editInvoiceItemQty('${o.id}', ${idx})">Кол-во</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  $('orderInvoiceContent').innerHTML = `
+    ${switcherHtml}
+    <div class="invoice-box">
+      <div class="invoice-head">
+        <div class="row between">
+          <div>
+            <b style="font-size:17px">${esc(o.id)}</b>
+            <div class="meta">${esc(o.created)}</div>
+          </div>
+          <span class="pill-debt" style="background:${st.badgeBg};color:${st.badgeText}">${st.label}</span>
+        </div>
+        <div style="margin-top:8px;font-size:14px">
+          Клиент: <b>${esc(o.client.name)}</b> · Район: <b>${esc(o.client.area)}</b>
+        </div>
+        <div class="contact-links" style="margin-top:7px">
+          ${telClean ? `<a class="c-link phone" href="tel:${esc(telClean)}">📞 Позвонить: ${esc(o.client.phone)}</a>` : ''}
+          ${waClean ? `<a class="c-link wa" href="https://wa.me/${esc(waClean)}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}
+          ${client ? `<button type="button" class="c-link msg" onclick="sendMessageToClientProfile('${client.id}', true)">✉ Написать в профиль</button>` : ''}
+        </div>
+      </div>
+
+      <div class="tiny muted" style="margin-bottom:6px">Отметьте наличие галочкой или измените цену товара прямо в строке:</div>
+      <div>${itemsHtml}</div>
+
+      <div class="row between" style="margin-top:12px;padding-top:10px;border-top:2px solid var(--line)">
+        <b style="font-size:16px">Итого по накладной:</b>
+        <b style="font-size:21px;color:var(--forest)">${rub(o.total)}</b>
+      </div>
+
+      <div style="margin-top:12px;padding:11px;border-radius:11px;background:${st.bg};border:1px solid ${st.border};color:#111827">
+        <label class="row" style="cursor:pointer;font-weight:700;font-size:14px">
+          <input type="checkbox" style="width:20px;height:20px;accent-color:#dc2626" ${o.isDebt ? 'checked' : ''} onchange="toggleOrderDebt('${o.id}', this.checked)">
+          <span>Клиент берёт этот товар в долг (прибавить сумму к долгу)</span>
+        </label>
+        <div class="row between" style="margin-top:8px;font-size:13px">
+          <span>Текущий остаток долга клиента: <b style="font-size:15px">${rub(currentDebt)}</b></span>
+          ${client ? `<button type="button" class="amber" style="padding:5px 9px;font-size:12px" onclick="editClientDebt('${client.id}', true)">Изменить сумму долга</button>` : ''}
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="tiny muted" style="font-weight:700">Заметки по заказу (2 строки):</label>
+        <input class="note-line" placeholder="Заметка 1..." value="${esc(o.note1 || '')}" oninput="updateOrderNote('${o.id}', 'note1', this.value)">
+        <input class="note-line" placeholder="Заметка 2..." value="${esc(o.note2 || '')}" oninput="updateOrderNote('${o.id}', 'note2', this.value)">
+      </div>
+
+      ${o.readyTime ? `<div class="notice ok" style="margin-top:10px;font-weight:700">✅ Заказ отмечен как ГОТОВ в ${esc(o.readyTime)}</div>` : ''}
+    </div>
+
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <div class="row">
+        <button type="button" class="gray" onclick="copyOrderText('${o.id}')">📋 Копировать</button>
+        <button type="button" class="alt" onclick="addCustomItemToOrder('${o.id}')">＋ Добавить позицию</button>
+        <button type="button" class="alt" onclick="shareOrder('${o.id}')">📤 Поделиться</button>
+      </div>
+      <div class="row">
+        ${o.status === 'Новый' ? `<button type="button" class="amber" onclick="acceptOrder('${o.id}')">Принять заказ</button>` : ''}
+        <button type="button" class="green" style="font-size:15px;padding:10px 16px" onclick="markOrderReady('${o.id}')">✅ Заказ готов</button>
+      </div>
+    </div>
+  `;
+}
+
+function recalcOrderTotal(o) {
+  o.total = o.items.reduce((s, i) => i.available !== false ? s + Number(i.price || 0) * Number(i.qty || 0) : s, 0);
+}
+
+function changeInvoiceItemPrice(orderId, idx, newVal) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  let item = o.items[idx];
+  let parsed = parseFloat(String(newVal).replace(',', '.'));
+  if (isNaN(parsed) || parsed < 0) parsed = 0;
+
+  let oldTotal = o.total;
+  item.price = parsed;
+  recalcOrderTotal(o);
+
+  let prod = db.products.find(p => p.id === item.id);
+  if (prod) prod.price = parsed;
+
+  if (o.isDebt) {
+    let client = getClientByOrder(o);
+    if (client) client.debt = Math.max(0, Number(client.debt || 0) + (o.total - oldTotal));
+  }
+  persist();
+  renderClientInvoicesModal();
+}
+
+function toggleInvoiceItem(orderId, idx, checked) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  let item = o.items[idx];
+  let oldTotal = o.total;
+  item.available = checked;
+  recalcOrderTotal(o);
+
+  let prod = db.products.find(p => p.id === item.id);
+  if (prod) prod.inStock = checked;
+
+  if (o.isDebt) {
+    let client = getClientByOrder(o);
+    if (client) client.debt = Math.max(0, Number(client.debt || 0) + (o.total - oldTotal));
+  }
+  persist();
+  renderClientInvoicesModal();
+}
+
+function editInvoiceItemQty(orderId, idx) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  let item = o.items[idx];
+  let val = prompt(`Количество для «${item.name}» (0 — удалить позицию):`, item.qty);
+  if (val === null) return;
+  let num = parseInt(val, 10);
+  if (isNaN(num) || num < 0) return;
+  let oldTotal = o.total;
+  if (num === 0) o.items.splice(idx, 1);
+  else item.qty = num;
+  recalcOrderTotal(o);
+  if (o.isDebt) {
+    let client = getClientByOrder(o);
+    if (client) client.debt = Math.max(0, Number(client.debt || 0) + (o.total - oldTotal));
+  }
+  persist();
+  renderClientInvoicesModal();
+}
+
+function addCustomItemToOrder(orderId) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  let name = prompt('Добавить товар в накладную (название):');
+  if (!name || !name.trim()) return;
+  let price = parseFloat(prompt('Цена за 1 шт. (₽):', '0') || '0');
+  let qty = parseInt(prompt('Количество (шт.):', '1') || '1', 10);
+  if (isNaN(price) || isNaN(qty) || qty <= 0) return;
+  let oldTotal = o.total;
+  o.items.push({id: 'custom_' + Date.now(), name: name.trim(), category: 'Разное', price, qty, available: true});
+  recalcOrderTotal(o);
+  if (o.isDebt) {
+    let client = getClientByOrder(o);
+    if (client) client.debt = Math.max(0, Number(client.debt || 0) + (o.total - oldTotal));
+  }
+  persist();
+  renderClientInvoicesModal();
+}
+
+function toggleOrderDebt(orderId, isDebt) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o || o.isDebt === isDebt) return;
+  let client = getClientByOrder(o);
+  const limit = Number(db.settings.debtLimit || 0);
+  if (isDebt && client && limit > 0) {
+    let projected = Number(client.debt || 0) + Number(o.total || 0);
+    if (projected > limit) {
+      alert(`Превышен лимит долга клиента (${rub(limit)}). Текущий долг: ${rub(client.debt)}.`);
+      renderClientInvoicesModal();
+      return;
+    }
+  }
+  o.isDebt = isDebt;
+  if (client) {
+    if (isDebt) client.debt = Number(client.debt || 0) + Number(o.total || 0);
+    else client.debt = Math.max(0, Number(client.debt || 0) - Number(o.total || 0));
+  }
+  persist();
+  renderClientInvoicesModal();
+}
+
+function updateOrderNote(orderId, field, value) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  o[field] = value;
+  savePhoneState();
+}
+
+function acceptOrder(orderId) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  o.status = 'Принят';
+  persist();
+  renderClientInvoicesModal();
+}
+
+function markOrderReady(orderId) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'}) + ' (' + now.toLocaleDateString('ru-RU') + ')';
+  o.status = 'Готов';
+  o.readyTime = timeStr;
+  o.readySeenByClient = false;
+  persist();
+  renderClientInvoicesModal();
+  alert(`Заказ переведён в статус «Готов» (${timeStr}). Клиент получит уведомление в своём профиле!`);
+}
+
+function orderText(o) {
+  let client = getClientByOrder(o);
+  let debt = client ? Number(client.debt || 0) : 0;
+  let lines = [
+    `НАКЛАДНАЯ: ${o.id}`,
+    `Дата: ${o.created}`,
+    `Клиент: ${o.client.name} (${o.client.area})`,
+    `Телефон: ${o.client.phone}`,
+    `Статус: ${o.status}${o.readyTime ? ' (Готов: ' + o.readyTime + ')' : ''}`,
+    `--- Товары ---`,
+    ...o.items.map(i => i.available === false
+      ? `✕ ${i.name} × ${i.qty} — НЕТ В НАЛИЧИИ`
+      : `✓ ${i.name} × ${i.qty} (${rub(i.price)}) — ${rub(i.price * i.qty)}`),
+    `--------------`,
+    `Итого по накладной: ${rub(o.total)}`,
+    o.isDebt ? `Оформлено в долг: ДА` : `Оплата: без записи в долг`,
+    `Общий остаток долга клиента: ${rub(debt)}`
+  ];
+  if (o.note1) lines.push(`Заметка 1: ${o.note1}`);
+  if (o.note2) lines.push(`Заметка 2: ${o.note2}`);
+  return lines.join('\n');
+}
+
+function copyOrderText(orderId) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  let txt = orderText(o);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => alert('Накладная скопирована в буфер обмена!'));
+  } else {
+    prompt('Скопируйте текст накладной:', txt);
+  }
+}
+
+function shareOrder(orderId) {
+  let o = db.orders.find(x => x.id === orderId);
+  if (!o) return;
+  share(orderText(o));
+}
+
+function share(text) {
+  if (navigator.share) {
+    navigator.share({title: 'Накладная заказа', text}).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => alert('Текст скопирован! Теперь можно вставить и отправить.'));
+  } else {
+    prompt('Скопируйте текст:', text);
+  }
+}
+$('shareAll').onclick = () => share(db.orders.map(orderText).join('\n\n====================\n\n') || 'Заказов пока нет');
+
+function editClientDebt(clientId, fromModal = false) {
+  let c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  let val = prompt(`Введите новую сумму долга для клиента «${c.name}» (₽):`, Number(c.debt || 0));
+  if (val === null) return;
+  let num = parseFloat(val.replace(',', '.'));
+  if (isNaN(num) || num < 0) {
+    alert('Введите корректную сумму (0 или больше).');
+    return;
+  }
+  const limit = Number(db.settings.debtLimit || 0);
+  if (limit > 0 && num > limit) {
+    alert(`Сумма превышает установленный лимит долга (${rub(limit)}).`);
+    return;
+  }
+  c.debt = num;
+  persist();
+  if (fromModal) renderClientInvoicesModal();
+  if ($('clientsRegistryDialog').open) renderClientsRegistryModal();
+}
+
+function clearClientDebt(clientId) {
+  let c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  if (confirm(`Подтвердить, что клиент «${c.name}» вернул весь долг (${rub(c.debt)}) полностью?`)) {
+    c.debt = 0;
+    persist();
+    if ($('clientsRegistryDialog').open) renderClientsRegistryModal();
+  }
+}
+
+function togglePauseClient(clientId) {
+  let c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  c.status = c.status === 'paused' ? 'active' : 'paused';
+  persist();
+}
+
+function toggleBlockClient(clientId) {
+  let c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  c.status = c.status === 'blocked' ? 'active' : 'blocked';
+  persist();
+}
+
+function deleteClient(clientId) {
+  let c = db.clients.find(x => x.id === clientId);
+  if (!c) return;
+  if (confirm(`Удалить клиента «${c.name}» из базы?`)) {
+    db.clients = db.clients.filter(x => x.id !== clientId);
+    persist();
+    if ($('clientsRegistryDialog').open) renderClientsRegistryModal();
+  }
+}
+
+function toggleStock(prodId) {
+  if (!adminOn) return;
+  let p = db.products.find(x => x.id === prodId);
+  if (p) {
+    p.inStock = (p.inStock === false);
+    persist();
+  }
+}
+
+function openAppSettings() {
+  if (!adminOn) return;
+  $('setThemeSelect').value = getEffectiveTheme();
+  $('setThemeScope').value = db.settings.themeScope || 'all_clients';
+  $('setProdSizeForAll').value = db.settings.prodSize || 'medium';
+  $('setCatalogCols').value = String(db.settings.catalogCols || 1);
+  $('setAppTitle').value = db.settings.appTitle || 'Горный родник';
+  $('setAppSubtitle').value = db.settings.appSubtitle || '';
+  $('setPromoMode').value = db.settings.promoMode || 'off';
+  $('setPromoTitle').value = db.settings.promoTitle || 'Объявление';
+  $('setPromoText').value = db.settings.promoText || '';
+  $('setDebtLimit').value = Number(db.settings.debtLimit || 0);
+  $('setAdminPass').value = db.settings.adminPassword || '555';
+  $('setClientSelect').innerHTML = '<option value="">— Выберите клиента для смены пароля —</option>' +
+    db.clients.map(c => `<option value="${c.id}">${esc(c.name)} (${esc(c.phone)})</option>`).join('');
+  $('setClientNewPass').value = '';
+  $('settingsDialog').showModal();
+}
+
+/* ОБНОВЛЕНИЕ HTML-ФАЙЛА ПОД ПАРОЛЕМ 555 */
+function openHtmlSourceUpdater() {
+  if (!adminOn) return;
+  $('htmlUpdatePassInput').value = '';
+  $('htmlUpdatePassErr').classList.add('hide');
+  $('htmlUpdatePassStep').classList.remove('hide');
+  $('htmlUpdateCodeStep').classList.add('hide');
+  $('newFullHtmlInput').value = '';
+  $('htmlUpdateDialog').showModal();
+}
+
+function verifyHtmlUpdatePass() {
+  const p = ($('htmlUpdatePassInput').value || '').trim();
+  if (p === '555' || p === String(db.settings.adminPassword || '555')) {
+    $('htmlUpdatePassErr').classList.add('hide');
+    $('htmlUpdatePassStep').classList.add('hide');
+    $('htmlUpdateCodeStep').classList.remove('hide');
+    $('newFullHtmlInput').focus();
+  } else {
+    $('htmlUpdatePassErr').textContent = 'Неверный пароль. Введите 555.';
+    $('htmlUpdatePassErr').classList.remove('hide');
+  }
+}
+
+function applyNewFullHtmlCode() {
+  const newCode = ($('newFullHtmlInput').value || '').trim();
+  if (!newCode || !/<html/i.test(newCode)) {
+    alert('Вставьте корректный полный HTML-код.');
+    return;
+  }
+  try { localStorage.setItem(OVERRIDE_HTML_KEY, newCode); } catch (e) {}
+  savePhoneState();
+  try {
+    const blob = new Blob([newCode], {type: 'text/html;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'moy-magazin-updated.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  } catch (e) {}
+
+  document.open();
+  document.write(newCode);
+  document.close();
+}
+
+function fillSelectedClientPass() {
+  let cid = $('setClientSelect').value;
+  let c = db.clients.find(x => x.id === cid);
+  $('setClientNewPass').value = c ? (c.password || '') : '';
+}
+
+$('settingsForm').onsubmit = e => {
+  e.preventDefault();
+  if (!adminOn) return;
+  const chosenTheme = $('setThemeSelect').value || 'mountain';
+  const chosenScope = $('setThemeScope').value || 'all_clients';
+
+  if (chosenScope === 'self') {
+    try { localStorage.setItem(ADMIN_SELF_THEME_KEY, chosenTheme); } catch (err) {}
+  } else {
+    try { localStorage.removeItem(ADMIN_SELF_THEME_KEY); } catch (err) {}
+    db.settings.theme = chosenTheme;
+  }
+  db.settings.themeScope = chosenScope;
+  db.settings.prodSize = $('setProdSizeForAll').value || 'medium';
+  db.settings.catalogCols = [1, 2, 3].includes(Number($('setCatalogCols').value)) ? Number($('setCatalogCols').value) : 1;
+
+  db.settings.appTitle = $('setAppTitle').value.trim() || 'Горный родник';
+  db.settings.appSubtitle = $('setAppSubtitle').value.trim();
+  db.settings.promoMode = $('setPromoMode').value;
+  db.settings.promoTitle = $('setPromoTitle').value.trim() || 'Объявление';
+  db.settings.promoText = $('setPromoText').value.trim();
+  db.settings.debtLimit = Math.max(0, Number($('setDebtLimit').value || 0));
+  db.settings.adminPassword = $('setAdminPass').value.trim() || '555';
+
+  let cid = $('setClientSelect').value;
+  let newClientPass = $('setClientNewPass').value.trim();
+  if (cid && newClientPass) {
+    let c = db.clients.find(x => x.id === cid);
+    if (c) c.password = newClientPass;
+  }
+  $('settingsDialog').close();
+  persist();
+  alert('Настройки темы, размеров товаров и магазина сохранены!');
+};
+
+function setReportPeriod(period) {
+  reportPeriod = period;
+  $('repDayBtn').className = period === 'day' ? 'active' : 'alt';
+  $('repMonthBtn').className = period === 'month' ? 'active' : 'alt';
+  $('repYearBtn').className = period === 'year' ? 'active' : 'alt';
+
+  $('repDate').classList.toggle('hide', period !== 'day');
+  $('repMonth').classList.toggle('hide', period !== 'month');
+  $('repYear').classList.toggle('hide', period !== 'year');
+  paintReports();
+}
+
+function paintReports() {
+  if (!adminOn) return;
+  let targetDay = $('repDate').value;
+  let targetMonth = $('repMonth').value;
+  let targetYear = $('repYear').value;
+
+  let matchingOrders = db.orders.filter(o => {
+    if (o.status === 'Отклонён') return false;
+    let iso = o.createdISO || '';
+    if (!iso) return true;
+    if (reportPeriod === 'day') return iso.slice(0, 10) === targetDay;
+    if (reportPeriod === 'month') return iso.slice(0, 7) === targetMonth;
+    if (reportPeriod === 'year') return iso.slice(0, 4) === targetYear;
+    return true;
+  });
+
+  let productMap = {};
+  let totalQty = 0;
+  let totalMoney = 0;
+
+  matchingOrders.forEach(o => {
+    o.items.forEach(i => {
+      if (i.available === false) return;
+      let q = Number(i.qty || 0);
+      let sum = Number(i.price || 0) * q;
+      totalQty += q;
+      totalMoney += sum;
+      if (!productMap[i.name]) productMap[i.name] = {qty: 0, money: 0, category: i.category || 'Разное'};
+      productMap[i.name].qty += q;
+      productMap[i.name].money += sum;
+    });
+  });
+
+  $('repQty').textContent = totalQty + ' шт.';
+  $('repOrdersCount').textContent = matchingOrders.length;
+  $('repMoney').textContent = rub(totalMoney);
+
+  let rows = Object.entries(productMap).sort((a, b) => b[1].money - a[1].money);
+  $('repTableBody').innerHTML = rows.length ? rows.map(([name, data]) => `
+    <tr>
+      <td><b>${esc(name)}</b></td>
+      <td><span class="pill-cat">${esc(data.category)}</span></td>
+      <td>${data.qty} шт.</td>
+      <td><b>${rub(data.money)}</b></td>
+    </tr>
+  `).join('') : '<tr><td colspan="4" class="empty">За выбранный период продаж пока нет</td></tr>';
+}
+
+$('backup').onclick = () => {
+  let blob = new Blob([JSON.stringify(db, null, 2)], {type: 'application/json'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'my-shop-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+$('restore').onchange = async e => {
+  try {
+    let x = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(x.products) || !Array.isArray(x.clients) || !Array.isArray(x.orders)) throw 0;
+    if (confirm('Заменить текущие данные резервной копией?')) {
+      hydrateFromObj(x);
+      persist();
+    }
+  } catch (err) {
+    alert('Не удалось импортировать резервную копию.');
+  }
+  e.target.value = '';
+};
+
+/* СКАНЕР ШТРИХКОДОВ И QR */
+function beep() {
+  try {
+    let C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(1350, c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(850, c.currentTime + .11);
+    g.gain.setValueAtTime(.0001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.22, c.currentTime + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .19);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .2);
+    o.onended = () => c.close();
+  } catch (e) {}
+  hapticPulse(90);
+}
+
+function startScan(m) {
+  if (m === 'attach' && !adminOn) {
+    alert('Привязывать штрихкод к товару может только администратор.');
+    return;
+  }
+  mode = m;
+  go('scanner');
+  $('scanResult').innerHTML = '';
+  $('attachBox').classList.toggle('hide', m !== 'attach');
+  if (m === 'attach') {
+    $('attachSelect').innerHTML = '<option value="">Выберите товар…</option>' +
+      db.products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  }
+  beginCamera();
+}
+
+async function beginCamera() {
+  if (!('BarcodeDetector' in window)) {
+    $('scanMsg').textContent = 'В этом браузере нет авто-сканера камеры. Введите штрихкод вручную ниже.';
+    return;
+  }
+  try {
+    let formats = await BarcodeDetector.getSupportedFormats();
+    let wanted = ['qr_code','ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar'];
+    detector = new BarcodeDetector({formats: wanted.filter(x => formats.includes(x))});
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}},
+      audio: false
+    });
+    $('video').srcObject = stream;
+    $('video').style.display = 'block';
+    await $('video').play();
+    $('scanStop').disabled = false;
+    $('scanMsg').textContent = 'Сканирование активно — наведите камеру на код.';
+    scanTick();
+  } catch (e) {
+    $('scanMsg').textContent = 'Не удалось включить камеру: ' + e.message;
+  }
+}
+
+async function scanTick() {
+  if (!stream) return;
+  try {
+    let hits = await detector.detect($('video'));
+    if (hits.length) {
+      let code = hits[0].rawValue, now = Date.now();
+      if (code && (code !== lastSeen || now - lastSound > 1200)) {
+        lastSeen = code;
+        lastSound = now;
+        beep();
+        onCode(code);
+      }
+    }
+  } catch (e) {}
+  if (stream) raf = requestAnimationFrame(scanTick);
+}
+
+async function lookupBarcodeOnline(code) {
+  $('scanMsg').textContent = '🌐 Ищем название товара по коду ' + code + ' через интернет...';
+  $('scanResult').innerHTML = `<div class="notice">Поиск по штрихкоду <b>${esc(code)}</b> в интернете...</div>`;
+  let foundName = '', foundDesc = '', foundImg = '';
+  try {
+    const r1 = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json`);
+    if (r1.ok) {
+      const d1 = await r1.json();
+      if (d1 && d1.status === 1 && d1.product) {
+        const pr = d1.product;
+        foundName = pr.product_name_ru || pr.product_name || pr.generic_name_ru || pr.generic_name || '';
+        const br = pr.brands ? pr.brands.split(',')[0].trim() : '';
+        if (br && foundName && !foundName.toLowerCase().includes(br.toLowerCase())) foundName = br + ' ' + foundName;
+        foundDesc = [pr.brands, pr.quantity, pr.categories].filter(Boolean).join(' · ');
+        foundImg = pr.image_front_small_url || pr.image_url || '';
+      }
+    }
+  } catch (e) {}
+  if (!foundName) {
+    try {
+      const r2 = await fetch(`https://api.upcitemdb.com/prod/trial/lookup?upc=${encodeURIComponent(code)}`);
+      if (r2.ok) {
+        const d2 = await r2.json();
+        if (d2 && Array.isArray(d2.items) && d2.items.length) {
+          foundName = d2.items[0].title || '';
+          foundDesc = d2.items[0].description || d2.items[0].brand || '';
+          foundImg = (d2.items[0].images && d2.items[0].images[0]) || '';
+        }
+      }
+    } catch (e) {}
+  }
+  const existing = db.products.find(x => x.code === code);
+  if (foundName) {
+    $('scanMsg').textContent = '✓ Найдено в интернете: ' + foundName;
+    $('scanResult').innerHTML = `<div class="card" style="border:2px solid #22c55e">
+      <span class="pill-in">Найдено по интернету · Код: ${esc(code)}</span>
+      <h3 style="margin:6px 0 2px">${esc(foundName)}</h3>
+      ${foundDesc ? `<div class="meta">${esc(foundDesc)}</div>` : ''}
+      <div class="row" style="margin-top:12px">
+        <button class="green" onclick="editor(null, {code: '${esc(code).replace(/'/g, "\'")}', name: '${esc(foundName).replace(/'/g, "\'")}', desc: '${esc(foundDesc).replace(/'/g, "\'")}', image: '${esc(foundImg || '🥤').replace(/'/g, "\'")}'})">＋ Добавить в каталог с ценой</button>
+        ${existing ? `<button class="alt" onclick="editP('${existing.id}')">Изменить существующий</button>` : ''}
+      </div>
+    </div>`;
+  } else {
+    $('scanMsg').textContent = 'Код ' + code + ' считан. В открытой базе название не найдено.';
+    $('scanResult').innerHTML = `<div class="notice">Код <b>${esc(code)}</b> считан со звуком, название не найдено в онлайн-базе. <button style="margin-left:8px" onclick="editor(null, {code: '${esc(code).replace(/'/g, "\'")}'})">＋ Ввести вручную</button></div>`;
+  }
+}
+
+function onCode(code) {
+  if (mode === 'web') {
+    lookupBarcodeOnline(code);
+    return;
+  }
+  if (mode === 'attach') {
+    if (!adminOn) return;
+    let id = $('attachSelect').value;
+    if (!id) {
+      $('scanMsg').textContent = 'Код считан: ' + code + '. Выберите товар выше.';
+      $('scanResult').innerHTML = `<div class="notice">Считанный код: <b>${esc(code)}</b></div>`;
+      window.pendingScanned = code;
+      return;
+    }
+    let p = db.products.find(x => x.id === id);
+    if (db.products.some(x => x.code === code && x.id !== id)) {
+      $('scanMsg').textContent = 'Этот код уже привязан к другому товару.';
+      return;
+    }
+    p.code = code;
+    persist();
+    $('scanMsg').textContent = 'Код добавлен к товару: ' + p.name;
+    $('scanResult').innerHTML = `<div class="notice ok">✓ Код ${esc(code)} сохранён для «${esc(p.name)}»</div>`;
+  } else {
+    let p = db.products.find(x => x.code === code);
+    if (p) {
+      $('scanResult').innerHTML = `<div class="card"><b>${esc(p.name)}</b><p class="price">${p.price !== '' ? rub(p.price) : 'Цена не указана'}</p><button ${p.inStock === false ? 'disabled' : ''} onclick="addCart('${p.id}')">${p.inStock === false ? 'Закончился' : 'Добавить в корзину'}</button></div>`;
+      $('scanMsg').textContent = 'Товар найден: ' + p.name;
+    } else {
+      $('scanResult').innerHTML = `<div class="notice">Товар с кодом <b>${esc(code)}</b> не найден.</div>`;
+      $('scanMsg').textContent = 'Код не найден в каталоге.';
+    }
+  }
+}
+
+function stopScan() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  cancelAnimationFrame(raf);
+  $('video').pause();
+  $('video').srcObject = null;
+  $('video').style.display = 'none';
+  $('scanStop').disabled = true;
+  $('scanMsg').textContent = 'Сканирование остановлено.';
+}
+$('openScanner').onclick = () => startScan('lookup');
+$('scanLookup').onclick = () => startScan('lookup');
+$('scanAttach').onclick = () => startScan('attach');
+$('scanWeb').onclick = () => startScan('web');
+$('scanStop').onclick = stopScan;
+$('manualGo').onclick = () => { let c = $('manual').value.trim(); if (!c) return; beep(); onCode(c); };
+$('manual').addEventListener('keydown', e => { if (e.key === 'Enter') $('manualGo').click(); });
+$('attachSelect').onchange = () => {
+  if (window.pendingScanned && adminOn) {
+    let p = db.products.find(x => x.id === $('attachSelect').value);
+    if (p) {
+      if (db.products.some(x => x.code === window.pendingScanned && x.id !== p.id)) {
+        alert('Этот код уже используется');
+        return;
+      }
+      p.code = window.pendingScanned;
+      persist();
+      $('scanMsg').textContent = 'Код добавлен к товару: ' + p.name;
+      $('scanResult').innerHTML = '<div class="notice ok">Код сохранён: ' + esc(window.pendingScanned) + '</div>';
+      window.pendingScanned = '';
+    }
+  }
+};
+window.addEventListener('pagehide', stopScan);
+
+/* КНОПКА HTML С ПАРОЛЕМ 555 НАД НЕЙ (ТОЛЬКО ДЛЯ АДМИНА) */
+$('copyHtmlBtn').onclick = () => {
+  if (!adminOn) return;
+  const enteredPass = ($('htmlGatePass').value || '').trim();
+  if (enteredPass !== '555' && enteredPass !== String(db.settings.adminPassword || '555')) {
+    alert('Введите пароль 555 в поле над кнопкой HTML.');
+    $('htmlGatePass').focus();
+    return;
+  }
+  const fullHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullHtml).then(() => {
+      let old = $('copyHtmlBtn').textContent;
+      $('copyHtmlBtn').textContent = '✓ HTML скопирован';
+      setTimeout(() => $('copyHtmlBtn').textContent = old, 2000);
+    }).catch(() => fallbackCopyHtml(fullHtml));
+  } else {
+    fallbackCopyHtml(fullHtml);
+  }
+};
+
+function fallbackCopyHtml(text) {
+  let ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  alert('HTML-код файла скопирован!');
+}
+
+/* 5 НАЖАТИЙ НА ANII329126 -> ПОЛНОЭКРАННАЯ ДОСКА ДЛЯ РИСОВАНИЯ */
+let aniiTapCount = 0;
+let aniiTapTimer = null;
+$('aniiSignature').onclick = () => {
+  aniiTapCount++;
+  clearTimeout(aniiTapTimer);
+  aniiTapTimer = setTimeout(() => { aniiTapCount = 0; }, 1600);
+  if (aniiTapCount >= 5) {
+    aniiTapCount = 0;
+    openDrawBoard();
+  }
+};
+
+/* ПОЛНОЭКРАННАЯ ДОСКА ДЛЯ РИСОВАНИЯ (ANII BOARD) */
+let drawTool = 'pen';
+let drawColor = '#0f172a';
+let drawDarkBg = false;
+let isDrawing = false;
+let startX = 0, startY = 0;
+let drawHistory = [];
+let drawRedoStack = [];
+let snapshotBeforeShape = null;
+
+const dCanvas = $('drawCanvas');
+const dCtx = dCanvas.getContext('2d');
+
+$('drawSize').oninput = () => {
+  $('drawSizeVal').textContent = $('drawSize').value + 'px';
+};
+
+function openDrawBoard() {
+  $('drawOverlay').classList.add('open');
+  resizeDrawCanvas();
+  if (drawHistory.length === 0) saveDrawState();
+}
+
+function closeDrawBoard() {
+  $('drawOverlay').classList.remove('open');
+}
+
+function resizeDrawCanvas() {
+  const wrap = $('drawCanvasWrap');
+  const rect = wrap.getBoundingClientRect();
+  const prevImg = dCanvas.width && dCanvas.height ? dCanvas.toDataURL() : null;
+  dCanvas.width = Math.max(1, Math.floor(rect.width));
+  dCanvas.height = Math.max(1, Math.floor(rect.height));
+  fillCanvasBackground();
+  if (prevImg) {
+    let img = new Image();
+    img.onload = () => dCtx.drawImage(img, 0, 0);
+    img.src = prevImg;
+  }
+}
+window.addEventListener('resize', () => {
+  if ($('drawOverlay').classList.contains('open')) resizeDrawCanvas();
+});
+
+function fillCanvasBackground() {
+  dCtx.fillStyle = drawDarkBg ? '#0f172a' : '#ffffff';
+  dCtx.fillRect(0, 0, dCanvas.width, dCanvas.height);
+  if ($('drawGridToggle').checked) {
+    dCtx.strokeStyle = drawDarkBg ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+    dCtx.lineWidth = 1;
+    const step = 28;
+    for (let x = 0; x < dCanvas.width; x += step) {
+      dCtx.beginPath(); dCtx.moveTo(x, 0); dCtx.lineTo(x, dCanvas.height); dCtx.stroke();
+    }
+    for (let y = 0; y < dCanvas.height; y += step) {
+      dCtx.beginPath(); dCtx.moveTo(0, y); dCtx.lineTo(dCanvas.width, y); dCtx.stroke();
+    }
+  }
+}
+
+function saveDrawState() {
+  if (drawHistory.length > 35) drawHistory.shift();
+  drawHistory.push(dCanvas.toDataURL());
+  drawRedoStack = [];
+}
+
+function drawUndo() {
+  if (drawHistory.length <= 1) return;
+  drawRedoStack.push(drawHistory.pop());
+  let img = new Image();
+  img.onload = () => {
+    dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+    dCtx.drawImage(img, 0, 0);
+  };
+  img.src = drawHistory[drawHistory.length - 1];
+}
+
+function drawRedo() {
+  if (!drawRedoStack.length) return;
+  let data = drawRedoStack.pop();
+  drawHistory.push(data);
+  let img = new Image();
+  img.onload = () => {
+    dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+    dCtx.drawImage(img, 0, 0);
+  };
+  img.src = data;
+}
+
+function redrawCanvasFromHistory() {
+  fillCanvasBackground();
+  if (drawHistory.length) {
+    let img = new Image();
+    img.onload = () => dCtx.drawImage(img, 0, 0);
+    img.src = drawHistory[drawHistory.length - 1];
+  }
+}
+
+function toggleDrawBg() {
+  drawDarkBg = !drawDarkBg;
+  fillCanvasBackground();
+  saveDrawState();
+}
+
+function clearDrawCanvas() {
+  fillCanvasBackground();
+  saveDrawState();
+}
+
+function saveDrawPng() {
+  let a = document.createElement('a');
+  a.href = dCanvas.toDataURL('image/png');
+  a.download = 'ANII329126-board.png';
+  a.click();
+}
+
+function setDrawTool(tool, btn) {
+  drawTool = tool;
+  document.querySelectorAll('.draw-top .d-btn[data-tool]').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function setDrawColor(color, el) {
+  drawColor = color;
+  $('drawColorPicker').value = color;
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function hexToRgb(hex) {
+  const clean = String(hex || '#0f172a').replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+  const num = parseInt(full, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+function floodFillCanvas(sx, sy, fillHex) {
+  const w = dCanvas.width, h = dCanvas.height;
+  if (sx < 0 || sy < 0 || sx >= w || sy >= h) return;
+  const imgData = dCtx.getImageData(0, 0, w, h);
+  const data = imgData.data;
+  const startIdx = (sy * w + sx) * 4;
+  const tr = data[startIdx], tg = data[startIdx + 1], tb = data[startIdx + 2];
+  const [fr, fg, fb] = hexToRgb(fillHex);
+  if (tr === fr && tg === fg && tb === fb) return;
+
+  const tol = 28;
+  const match = idx =>
+    Math.abs(data[idx] - tr) <= tol &&
+    Math.abs(data[idx + 1] - tg) <= tol &&
+    Math.abs(data[idx + 2] - tb) <= tol;
+
+  const visited = new Uint8Array(w * h);
+  const stack = [[sx, sy]];
+  while (stack.length) {
+    const [x, y] = stack.pop();
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const pIdx = y * w + x;
+    if (visited[pIdx]) continue;
+    visited[pIdx] = 1;
+    const idx = pIdx * 4;
+    if (!match(idx)) continue;
+    data[idx] = fr; data[idx + 1] = fg; data[idx + 2] = fb; data[idx + 3] = 255;
+    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  dCtx.putImageData(imgData, 0, 0);
+  saveDrawState();
+}
+
+function getCanvasPos(e) {
+  const rect = dCanvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {x: clientX - rect.left, y: clientY - rect.top};
+}
+
+function startDrawStroke(e) {
+  e.preventDefault();
+  const pos = getCanvasPos(e);
+  if (drawTool === 'fill') {
+    floodFillCanvas(Math.floor(pos.x), Math.floor(pos.y), drawColor);
+    return;
+  }
+  if (drawTool === 'text') {
+    let txt = prompt('Введите текст для размещения на доске:');
+    if (txt && txt.trim()) {
+      dCtx.fillStyle = drawColor;
+      const fontSize = Math.max(16, Number($('drawSize').value) * 3);
+      dCtx.font = `bold ${fontSize}px system-ui, sans-serif`;
+      dCtx.fillText(txt.trim(), pos.x, pos.y);
+      saveDrawState();
+    }
+    return;
+  }
+  isDrawing = true;
+  startX = pos.x;
+  startY = pos.y;
+  snapshotBeforeShape = dCtx.getImageData(0, 0, dCanvas.width, dCanvas.height);
+
+  dCtx.beginPath();
+  dCtx.moveTo(startX, startY);
+  dCtx.lineCap = 'round';
+  dCtx.lineJoin = 'round';
+  dCtx.lineWidth = Number($('drawSize').value);
+  if (drawTool === 'eraser') {
+    dCtx.strokeStyle = drawDarkBg ? '#0f172a' : '#ffffff';
+    dCtx.globalAlpha = 1;
+  } else if (drawTool === 'marker') {
+    dCtx.strokeStyle = drawColor;
+    dCtx.globalAlpha = 0.32;
+    dCtx.lineWidth = Number($('drawSize').value) * 2.5;
+  } else {
+    dCtx.strokeStyle = drawColor;
+    dCtx.globalAlpha = 1;
+  }
+}
+
+function moveDrawStroke(e) {
+  if (!isDrawing) return;
+  e.preventDefault();
+  const pos = getCanvasPos(e);
+
+  if (drawTool === 'pen' || drawTool === 'marker' || drawTool === 'eraser') {
+    dCtx.lineTo(pos.x, pos.y);
+    dCtx.stroke();
+  } else {
+    dCtx.putImageData(snapshotBeforeShape, 0, 0);
+    dCtx.beginPath();
+    if (drawTool === 'line') {
+      dCtx.moveTo(startX, startY);
+      dCtx.lineTo(pos.x, pos.y);
+    } else if (drawTool === 'rect') {
+      dCtx.strokeRect(startX, startY, pos.x - startX, pos.y - startY);
+    } else if (drawTool === 'circle') {
+      let r = Math.hypot(pos.x - startX, pos.y - startY);
+      dCtx.arc(startX, startY, r, 0, Math.PI * 2);
+    }
+    dCtx.stroke();
+  }
+}
+
+function endDrawStroke() {
+  if (!isDrawing) return;
+  isDrawing = false;
+  dCtx.globalAlpha = 1;
+  saveDrawState();
+}
+
+dCanvas.addEventListener('mousedown', startDrawStroke);
+dCanvas.addEventListener('mousemove', moveDrawStroke);
+window.addEventListener('mouseup', endDrawStroke);
+
+dCanvas.addEventListener('touchstart', startDrawStroke, {passive: false});
+dCanvas.addEventListener('touchmove', moveDrawStroke, {passive: false});
+window.addEventListener('touchend', endDrawStroke);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAnGBPLfHTg0JkxPovknCTzG8mNuloCKCw",
+  authDomain: "whatsapp-f05aa.firebaseapp.com",
+  projectId: "whatsapp-f05aa",
+  storageBucket: "whatsapp-f05aa.firebasestorage.app",
+  messagingSenderId: "820242967078",
+  appId: "1:820242967078:web:d7fa1ce0b668283a6354e7",
+  measurementId: "G-6YTDF3P2M8"
+};
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const fsDb = getFirestore(app);
+  const storeDocRef = doc(fsDb, "moy_magazin_005", "main_store_data");
+
+  window.firebaseSync = {
+    ready: true,
+    ignoreNextSnapshot: false,
+    async push(dataObj) {
+      const badge = document.getElementById('cloudStatusBadge');
+      try {
+        this.ignoreNextSnapshot = true;
+        if (badge) { badge.textContent = '☁ Сохранение...'; badge.classList.remove('offline'); }
+        await setDoc(storeDocRef, { payload: JSON.stringify(dataObj), updatedAt: Date.now() }, { merge: true });
+        if (badge) { badge.textContent = '☁ Телефон и облако'; badge.classList.remove('offline'); }
+      } catch (err) {
+        this.ignoreNextSnapshot = false;
+        if (badge) { badge.textContent = '📱 Сохранено на телефоне'; badge.classList.add('offline'); }
+      }
+    }
+  };
+
+  onSnapshot(storeDocRef, (snap) => {
+    const badge = document.getElementById('cloudStatusBadge');
+    if (badge) { badge.textContent = '☁ Телефон и облако'; badge.classList.remove('offline'); }
+    if (!snap.exists()) {
+      if (window.getDbState) window.firebaseSync.push(window.getDbState());
+      return;
+    }
+    if (window.firebaseSync.ignoreNextSnapshot) {
+      window.firebaseSync.ignoreNextSnapshot = false;
+      return;
+    }
+    const rawStr = snap.data()?.payload;
+    if (rawStr && window.applyCloudPayload) {
+      window.applyCloudPayload(rawStr);
+    }
+  }, (err) => {
+    if (badge) { badge.textContent = '📱 Сохранено на телефоне'; badge.classList.add('offline'); }
+  });
+} catch (e) {}
+</script>
+<script>
+init();
+</script>
+</body>
+</html>
